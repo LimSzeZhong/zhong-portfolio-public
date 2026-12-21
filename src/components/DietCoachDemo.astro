@@ -1,0 +1,336 @@
+---
+const demoId = `diet-demo-${Math.random().toString(36).slice(2, 8)}`;
+
+const presets = [
+  {
+    id: 'chicken-rice',
+    label: '"Had chicken rice with extra chili"',
+    userMessage: 'Had chicken rice with extra chili',
+    timestamp: '13:14',
+    botReply:
+      'Logged Roasted Chicken Rice + Extra Chili (645 kcal · 31g P · 72g C · 24g F). Matched HPB #1142 and added ~45 kcal for chili oil.',
+    botMeta: 'Synced to meals.limsz.uk · WINDOW_1 reply',
+    components: {
+      nutritionFusion: {
+        active: true,
+        badge: 'FIRED · 4.8ms',
+        detail: '0.65 NumPy 768-dim cosine + 0.35 pg_trgm matched HPB #1142 ("Chicken Rice, Roasted") + chili oil component.',
+      },
+      memoryVersioning: {
+        active: false,
+        badge: 'IDLE',
+        detail: 'No standing habit mutation detected; meal appended as v1.',
+      },
+      outboundGatekeeper: {
+        active: true,
+        badge: 'WINDOW_1 · 8s JITTER',
+        detail: 'Dispatched via proportional typing presence (1.8s) outside quiet hours (01:00–07:00 SGT).',
+      },
+    },
+  },
+  {
+    id: 'kopi-skip',
+    label: '"Skipped lunch, drank kopi o kosong"',
+    userMessage: 'Skipped lunch, drank kopi o kosong',
+    timestamp: '14:02',
+    botReply:
+      'Logged Kopi O Kosong (5 kcal · 0g P · 1g C · 0g F). Marked lunch as skipped so Fair Rolling Avg excludes incomplete days and keeps your weekly target accurate.',
+    botMeta: 'Queued for 20:00 SGT checkpoint · Coalesced',
+    components: {
+      nutritionFusion: {
+        active: true,
+        badge: 'FIRED · 3.1ms',
+        detail: 'Hybrid HPB #0419 ("Kopi O Kosong, unsweetened") + 0g sugar modifier.',
+      },
+      memoryVersioning: {
+        active: false,
+        badge: 'IDLE',
+        detail: 'No standing rule update required.',
+      },
+      outboundGatekeeper: {
+        active: true,
+        badge: 'CHECKPOINT · COALESCED',
+        detail: 'Routed to SCHEDULED_CHECKPOINT (20:00 SGT + jitter) with 5-min coalescing & SQL chaser suppression.',
+      },
+    },
+  },
+  {
+    id: 'boiled-eggs',
+    label: '"Remember I always take 2 boiled eggs for breakfast"',
+    userMessage: 'Remember I always take 2 boiled eggs for breakfast',
+    timestamp: '08:25',
+    botReply:
+      'Got it, updated your standing breakfast rule (morning_eggs v1 → v2: 2 boiled eggs, 155 kcal, 13g P). Future morning logs will apply this automatically.',
+    botMeta: 'Append-only v1 → v2 · Immediate ack',
+    components: {
+      nutritionFusion: {
+        active: false,
+        badge: 'SKIPPED',
+        detail: 'Classified as standing habit rule rather than a one-off meal log.',
+      },
+      memoryVersioning: {
+        active: true,
+        badge: 'FIRED · v1 → v2',
+        detail: '0.81 Token-Jaccard dedup (>= 0.72) matched existing "morning_eggs" key; archived v1 and set v2 is_latest=true.',
+      },
+      outboundGatekeeper: {
+        active: true,
+        badge: 'WINDOW_1 · 6s JITTER',
+        detail: 'Memory update prioritized to WINDOW_1 for immediate confirmation with humanized typing delay.',
+      },
+    },
+  },
+];
+---
+
+<section class="my-8 rounded border border-border bg-surface p-5 sm:p-6" data-diet-demo={demoId}>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+    <div>
+      <span class="tabular-mono text-mono uppercase text-ink-muted">
+        Interactive Demo
+      </span>
+      <div class="text-small font-semibold text-ink">
+        Simulated WhatsApp Thread + Architecture X-Ray
+      </div>
+      <p class="mt-1 mb-0 text-[12px] text-ink-muted">
+        Try a sample meal or habit message below to see how ZhongWAE routes between HPB nutrition fusion, versioned memory, and the anti-ban gatekeeper.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      role="switch"
+      aria-checked="true"
+      data-xray-toggle
+      class="inline-flex items-center gap-2 rounded border border-accent bg-accent/10 px-3 py-1.5 tabular-mono text-[11px] font-medium text-accent transition-colors cursor-pointer"
+    >
+      <span class="inline-block h-2 w-2 rounded-full bg-accent" data-xray-dot></span>
+      <span>Under the Hood (X-Ray): <strong data-xray-state>ON</strong></span>
+    </button>
+  </div>
+
+  <!-- 3 Preset Meal Messages -->
+  <div class="mb-4">
+    <div class="mb-2 tabular-mono text-[11px] uppercase tracking-wider text-ink-muted">
+      Click a message to test the pipeline:
+    </div>
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Preset WhatsApp Messages">
+      {presets.map((p, idx) => (
+        <button
+          type="button"
+          data-preset-btn={p.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`rounded border px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+            idx === 0
+              ? 'border-ink bg-ink text-white'
+              : 'border-border bg-canvas text-ink-muted hover:border-ink hover:text-ink'
+          }`}
+        >
+          {p.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-12 lg:items-stretch">
+    <!-- Left: Simulated WhatsApp Thread -->
+    <div class="lg:col-span-6 flex flex-col overflow-hidden rounded border border-border bg-[#EFEAE2]" data-wa-col>
+      <!-- WhatsApp Header -->
+      <div class="flex items-center justify-between bg-[#075E54] px-4 py-2.5 text-white">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 tabular-mono text-[11px] font-bold">
+            ZW
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold leading-tight">ZhongWAE Coach</div>
+            <div class="text-[10.5px] text-emerald-100" data-wa-status>online</div>
+          </div>
+        </div>
+        <span class="tabular-mono text-[10px] uppercase tracking-wider text-emerald-100">
+          Evolution API
+        </span>
+      </div>
+
+      <!-- Chat Bubbles -->
+      <div class="flex-1 space-y-3 p-4">
+        <div class="ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#D9FDD3] px-3.5 py-2.5 text-[13px] text-[#111B21] shadow-xs">
+          <p class="m-0 font-medium" data-wa-user>{presets[0].userMessage}</p>
+          <div class="mt-1 text-right text-[10px] text-[#667781]" data-wa-time>
+            {presets[0].timestamp} ✓✓
+          </div>
+        </div>
+
+        <div class="mr-auto max-w-[90%] rounded-lg rounded-tl-none bg-white px-3.5 py-2.5 text-[13px] text-[#111B21] shadow-xs">
+          <p class="m-0 leading-relaxed" data-wa-bot>{presets[0].botReply}</p>
+          <div class="mt-1.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-1 text-[10px] text-[#667781]">
+            <span class="tabular-mono" data-wa-meta>{presets[0].botMeta}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Under the Hood X-Ray Panel -->
+    <div class="lg:col-span-6 space-y-2.5" data-xray-panel>
+      <div
+        data-comp="nutritionFusion"
+        class="rounded border border-accent bg-accent/5 p-3.5 transition-all"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="tabular-mono text-[11px] font-semibold uppercase text-ink">
+            01 · nutrition-fusion
+          </span>
+          <span
+            data-comp-badge
+            class="rounded border border-accent/40 bg-surface px-2 py-0.5 tabular-mono text-[10px] font-semibold text-accent"
+          >
+            {presets[0].components.nutritionFusion.badge}
+          </span>
+        </div>
+        <p data-comp-detail class="mt-1.5 text-[12px] text-ink-muted m-0 leading-snug">
+          {presets[0].components.nutritionFusion.detail}
+        </p>
+      </div>
+
+      <div
+        data-comp="memoryVersioning"
+        class="rounded border border-border bg-canvas p-3.5 opacity-60 transition-all"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="tabular-mono text-[11px] font-semibold uppercase text-ink">
+            02 · memory-versioning
+          </span>
+          <span
+            data-comp-badge
+            class="rounded border border-border bg-surface px-2 py-0.5 tabular-mono text-[10px] font-semibold text-ink-muted"
+          >
+            {presets[0].components.memoryVersioning.badge}
+          </span>
+        </div>
+        <p data-comp-detail class="mt-1.5 text-[12px] text-ink-muted m-0 leading-snug">
+          {presets[0].components.memoryVersioning.detail}
+        </p>
+      </div>
+
+      <div
+        data-comp="outboundGatekeeper"
+        class="rounded border border-accent bg-accent/5 p-3.5 transition-all"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="tabular-mono text-[11px] font-semibold uppercase text-ink">
+            03 · outbound-gatekeeper
+          </span>
+          <span
+            data-comp-badge
+            class="rounded border border-accent/40 bg-surface px-2 py-0.5 tabular-mono text-[10px] font-semibold text-accent"
+          >
+            {presets[0].components.outboundGatekeeper.badge}
+          </span>
+        </div>
+        <p data-comp-detail class="mt-1.5 text-[12px] text-ink-muted m-0 leading-snug">
+          {presets[0].components.outboundGatekeeper.detail}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ demoId, presets }}>
+  (() => {
+    const root = document.querySelector(`[data-diet-demo="${demoId}"]`);
+    if (!root) return;
+
+    const presetBtns = root.querySelectorAll('[data-preset-btn]');
+    const xrayToggle = root.querySelector('[data-xray-toggle]');
+    const xrayState = root.querySelector('[data-xray-state]');
+    const xrayDot = root.querySelector('[data-xray-dot]');
+    const xrayPanel = root.querySelector('[data-xray-panel]');
+    const waCol = root.querySelector('[data-wa-col]');
+    const waStatus = root.querySelector('[data-wa-status]');
+    const waUser = root.querySelector('[data-wa-user]');
+    const waTime = root.querySelector('[data-wa-time]');
+    const waBot = root.querySelector('[data-wa-bot]');
+    const waMeta = root.querySelector('[data-wa-meta]');
+
+    let xrayOpen = true;
+    let replyTimer;
+
+    const updateCompCard = (key, data) => {
+      const card = root.querySelector(`[data-comp="${key}"]`);
+      if (!card) return;
+      const badge = card.querySelector('[data-comp-badge]');
+      const detail = card.querySelector('[data-comp-detail]');
+      if (badge) badge.textContent = data.badge;
+      if (detail) detail.textContent = data.detail;
+
+      if (data.active) {
+        card.classList.remove('border-border', 'bg-canvas', 'opacity-60');
+        card.classList.add('border-accent', 'bg-accent/5');
+        badge?.classList.remove('border-border', 'text-ink-muted');
+        badge?.classList.add('border-accent/40', 'text-accent');
+      } else {
+        card.classList.remove('border-accent', 'bg-accent/5');
+        card.classList.add('border-border', 'bg-canvas', 'opacity-60');
+        badge?.classList.remove('border-accent/40', 'text-accent');
+        badge?.classList.add('border-border', 'text-ink-muted');
+      }
+    };
+
+    const selectPreset = (id) => {
+      const item = presets.find((p) => p.id === id);
+      if (!item) return;
+
+      presetBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-preset-btn') === id;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-border', !active);
+        btn.classList.toggle('bg-canvas', !active);
+        btn.classList.toggle('text-ink-muted', !active);
+      });
+
+      if (waUser) waUser.textContent = item.userMessage;
+      if (waTime) waTime.textContent = `${item.timestamp} ✓✓`;
+      if (waStatus) waStatus.textContent = 'typing...';
+      if (waBot) waBot.textContent = 'Analyzing meal & checking HPB index...';
+      if (waMeta) waMeta.textContent = 'Processing';
+
+      if (replyTimer) clearTimeout(replyTimer);
+      replyTimer = setTimeout(() => {
+        if (waStatus) waStatus.textContent = 'online';
+        if (waBot) waBot.textContent = item.botReply;
+        if (waMeta) waMeta.textContent = item.botMeta;
+      }, 280);
+
+      updateCompCard('nutritionFusion', item.components.nutritionFusion);
+      updateCompCard('memoryVersioning', item.components.memoryVersioning);
+      updateCompCard('outboundGatekeeper', item.components.outboundGatekeeper);
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-preset-btn');
+        if (id) selectPreset(id);
+      });
+    });
+
+    xrayToggle?.addEventListener('click', () => {
+      xrayOpen = !xrayOpen;
+      xrayToggle.setAttribute('aria-checked', String(xrayOpen));
+      if (xrayState) xrayState.textContent = xrayOpen ? 'ON' : 'OFF';
+      xrayToggle.classList.toggle('border-accent', xrayOpen);
+      xrayToggle.classList.toggle('bg-accent/10', xrayOpen);
+      xrayToggle.classList.toggle('text-accent', xrayOpen);
+      xrayToggle.classList.toggle('border-border', !xrayOpen);
+      xrayToggle.classList.toggle('bg-canvas', !xrayOpen);
+      xrayToggle.classList.toggle('text-ink-muted', !xrayOpen);
+      xrayDot?.classList.toggle('bg-accent', xrayOpen);
+      xrayDot?.classList.toggle('bg-ink-muted', !xrayOpen);
+
+      xrayPanel?.classList.toggle('hidden', !xrayOpen);
+      waCol?.classList.toggle('lg:col-span-6', xrayOpen);
+      waCol?.classList.toggle('lg:col-span-12', !xrayOpen);
+    });
+  })();
+</script>

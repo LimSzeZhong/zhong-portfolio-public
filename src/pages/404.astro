@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Lim Sze Zhong"
+  description="The requested page could not be found."
+  noIndex={true}
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-start justify-center px-6 py-24 sm:py-32">
+    <span class="tabular-mono text-mono uppercase tracking-wider text-accent">
+      404 // Page Not Found
+    </span>
+    <h1 class="mt-3 text-h1 font-bold text-ink">
+      This route doesn&apos;t exist.
+    </h1>
+    <p class="mt-4 max-w-measure text-body text-ink-muted">
+      The page you&apos;re looking for may have moved or the URL may have a typo. You can head back to the front page or jump straight to Experience and Education.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center rounded border border-accent bg-accent px-5 py-3 tabular-mono text-small font-medium text-white transition-colors hover:bg-accent-hover no-underline"
+      >
+        ← Back to Portfolio
+      </a>
+      <a
+        href="/experience"
+        class="inline-flex items-center rounded border border-border bg-surface px-5 py-3 tabular-mono text-small font-medium text-ink transition-colors hover:border-ink no-underline"
+      >
+        Experience
+      </a>
+      <a
+        href="/education"
+        class="inline-flex items-center rounded border border-border bg-surface px-5 py-3 tabular-mono text-small font-medium text-ink transition-colors hover:border-ink no-underline"
+      >
+        Education
+      </a>
+    </div>
+  </section>
+</BaseLayout>

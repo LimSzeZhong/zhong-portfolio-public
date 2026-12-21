@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Lim Sze Zhong"
+  description="The journey from civil engineering and banking data science to public-sector Applied AI and transformation leadership."
+>
+  <article class="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+      <a
+        href="/"
+        class="tabular-mono text-mono uppercase text-ink-muted hover:text-accent transition-colors no-underline"
+      >
+        ← Back to Overview
+      </a>
+      <a
+        href="/experience"
+        class="tabular-mono text-mono uppercase text-accent hover:text-accent-hover transition-colors no-underline"
+      >
+        Work Experience →
+      </a>
+    </div>
+
+    <!-- Header: Portrait + Name -->
+    <header class="mb-10 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+      <div class="aspect-[4/5] w-32 sm:w-36 shrink-0 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+        <img
+          src="/images/portrait-hero.jpg"
+          alt="Portrait of Lim Sze Zhong"
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
+      <div class="min-w-0">
+        <span class="tabular-mono text-mono uppercase tracking-wider text-accent">
+          About // Background &amp; Story
+        </span>
+        <h1 class="mt-2 text-h1 font-bold text-ink">About Lim Sze Zhong</h1>
+        <p class="mt-2.5 text-body text-ink-muted m-0">
+          Analytics Manager cum AI Engineer in Singapore.
+        </p>
+      </div>
+    </header>
+
+    <!-- Full-Width Editorial Essay Card (Option 1 Narrative, zero em-dashes) -->
+    <section class="rounded-xl border border-border bg-surface p-6 sm:p-10 shadow-xs">
+      <div class="w-full space-y-5 text-body text-ink-muted leading-relaxed">
+        <p class="m-0">
+          I am currently an <strong class="font-semibold text-ink">Analytics Manager cum AI Engineer</strong> at the Singapore Land Authority, where I focus on turning practical operational problems into working data and AI solutions. My background is a bit different from most people in this space, as I came into data and AI from nearly a decade in civil and construction engineering.
+        </p>
+
+        <p class="m-0">
+          During my construction days, I spent a lot of time looking for ways to automate repetitive work and use analytics to make sense of site progress and tracking. Seeing how much clarity and time a bit of structured data could save got me fascinated with how powerful data can be. That curiosity pushed me to study data science seriously, make the switch into banking to work on machine learning and early LLM use cases, and eventually move into my current role in the public sector.
+        </p>
+
+        <p class="m-0">
+          On a day-to-day basis, my work sits between hands-on building and team enablement. I run discovery sessions with teams to unpack their actual pain points, build quick Proofs of Value with sensible guardrails (and human review where it makes sense), and evaluate new products and tools that can strengthen our department&apos;s capability. Alongside delivery, I spend time running workshops, small-group clinics, and mentoring to help officers adopt AI independently, while supporting broader analytics and AI strategy.
+        </p>
+
+        <p class="m-0">
+          I am always happy to connect with peers, engineering teams, and leaders working on practical data and AI problems. Feel free to reach out on LinkedIn or browse through my builds and writing.
+        </p>
+      </div>
+    </section>
+
+    <!-- Navigation Footer -->
+    <section class="mt-10 border-t border-border pt-8 flex flex-wrap gap-3">
+      <a
+        href="https://linkedin.limsz.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center rounded-lg border border-accent bg-accent px-5 py-3 tabular-mono text-small font-medium text-white transition-colors hover:bg-accent-hover no-underline"
+      >
+        Connect on LinkedIn →
+      </a>
+      <a
+        href="/experience"
+        class="inline-flex items-center rounded-lg border border-border bg-surface px-5 py-3 tabular-mono text-small font-medium text-ink transition-colors hover:border-ink no-underline"
+      >
+        Work Experience
+      </a>
+      <a
+        href="/education"
+        class="inline-flex items-center rounded-lg border border-border bg-surface px-5 py-3 tabular-mono text-small font-medium text-ink transition-colors hover:border-ink no-underline"
+      >
+        Education
+      </a>
+      <a
+        href="/#builds"
+        class="inline-flex items-center rounded-lg border border-border bg-surface px-5 py-3 tabular-mono text-small font-medium text-ink transition-colors hover:border-ink no-underline"
+      >
+        Featured Builds
+      </a>
+    </section>
+  </article>
+</BaseLayout>

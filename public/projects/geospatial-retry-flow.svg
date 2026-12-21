@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="360" x2="1200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="600" y1="0" x2="600" y2="460" />
+    <line x1="900" y1="0" x2="900" y2="460" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">LAYER SELECTION &amp; RECOVERY // METADATA ROUTING, DB VALUE PROBING &amp; LIKE RETRIES</text>
+
+  <!-- Step 1: Metadata Layer Selection -->
+  <rect x="36" y="64" width="256" height="224" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">1 // LAYER SELECTION</text>
+  <rect x="52" y="106" width="224" height="164" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="68" y="128" font-size="12" font-weight="700" fill="#1E3A8A">Supervisor Router</text>
+  <text x="68" y="148" font-size="10.5" fill="#334155">Reads table_metadata.json</text>
+  <text x="68" y="164" font-size="10.5" fill="#334155">across multiple spatial layers</text>
+  <text x="68" y="180" font-size="10.5" fill="#334155">&amp; operational DB tables.</text>
+  <line x1="68" y1="196" x2="260" y2="196" stroke="#BFDBFE" />
+  <text x="68" y="216" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Challenge:</text>
+  <text x="68" y="234" font-size="10.5" fill="#334155">Sparse metadata &amp; varied</text>
+  <text x="68" y="250" font-size="10.5" fill="#334155">domain naming conventions</text>
+
+  <line x1="292" y1="176" x2="332" y2="176" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 2: Initial Query Attempt -->
+  <rect x="338" y="64" width="256" height="224" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.2" />
+  <text x="354" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">2 // INITIAL EXECUTION</text>
+  <rect x="354" y="106" width="224" height="74" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="370" y="128" font-size="12" font-weight="700" fill="#111315">Execute SQL / Spatial Filter</text>
+  <text x="370" y="148" font-size="10.5" fill="#475569">Runs initial exact-match or</text>
+  <text x="370" y="164" font-size="10.5" fill="#475569">candidate layer query</text>
+
+  <rect x="354" y="196" width="224" height="74" rx="5" fill="#FFFBEB" stroke="#D97706" />
+  <text x="370" y="218" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#92400E">0 ROWS OR MISMATCH?</text>
+  <text x="370" y="236" font-size="10.5" fill="#78350F">Returns structured diagnostic</text>
+  <text x="370" y="252" font-size="10.5" fill="#78350F">instead of failing silently</text>
+
+  <line x1="594" y1="233" x2="634" y2="233" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrow-amber)" />
+
+  <!-- Step 3: Built-in DB Probing & LIKE Retry -->
+  <rect x="640" y="64" width="286" height="224" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" />
+  <text x="656" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#B45309">3 // DB PROBING &amp; LIKE RETRY</text>
+  <rect x="656" y="106" width="254" height="164" rx="5" fill="#FFFBEB" stroke="#F59E0B" />
+  <text x="672" y="128" font-size="12" font-weight="700" fill="#92400E">Self-Healing Inspection Tools</text>
+  <text x="672" y="152" font-size="10.5" fill="#78350F">1. Query DISTINCT column values</text>
+  <text x="672" y="168" font-size="10.5" fill="#78350F">   directly inside the database</text>
+  <text x="672" y="190" font-size="10.5" fill="#78350F">2. Try progressive SQL LIKE</text>
+  <text x="672" y="206" font-size="10.5" fill="#78350F">   keyword variants (%term%)</text>
+  <text x="672" y="228" font-size="10.5" fill="#78350F">3. Re-route to alternate layer</text>
+  <text x="672" y="244" font-size="10.5" fill="#78350F">   if initial layer lacks field</text>
+
+  <!-- Loop-back arrow from Step 3 top back to Step 2 -->
+  <path d="M 783 64 L 783 48 L 466 48 L 466 60" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-amber)" />
+  <text x="624" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#B45309">Retry with discovered DB values / relaxed LIKE</text>
+
+  <line x1="926" y1="176" x2="966" y2="176" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 4: Verified Result -->
+  <rect x="972" y="64" width="192" height="224" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3" />
+  <text x="988" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">4 // VERIFIED MATCH</text>
+  <rect x="988" y="106" width="160" height="164" rx="5" fill="#F0FDF4" stroke="#16A34A" />
+  <text x="1068" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">Grounded Spatial</text>
+  <text x="1068" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">&amp; Text Result</text>
+  <text x="1068" y="190" text-anchor="middle" font-size="10.5" fill="#166534">Passed to Visualization</text>
+  <text x="1068" y="206" text-anchor="middle" font-size="10.5" fill="#166534">&amp; logged for audit</text>
+  <text x="1068" y="242" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#15803D">Zero silent failures</text>
+
+  <!-- Bottom Future Improvement Note -->
+  <rect x="36" y="312" width="1128" height="112" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="56" y="338" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111315">EXAMPLE RECOVERY FLOW</text>
+  <text x="56" y="362" font-size="11" fill="#334155">1. Officer asks for an operational category phrased differently from the database's stored label → Initial exact SQL returns 0 rows.</text>
+  <text x="56" y="384" font-size="11" fill="#334155">2. DB Sub-Agent probes distinct values and runs progressive LIKE '%keyword%' variants → discovers exact stored schema term.</text>
+  <text x="56" y="406" font-size="11" fill="#334155">3. Retry succeeds and joins to the correct polygon layer; future scaling replaces ad-hoc probing with formal business ontologies.</text>
+</svg>

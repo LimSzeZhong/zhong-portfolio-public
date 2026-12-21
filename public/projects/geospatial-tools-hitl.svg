@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="360" x2="1200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="600" y1="0" x2="600" y2="460" />
+    <line x1="900" y1="0" x2="900" y2="460" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">EXECUTION &amp; GOVERNANCE // DETERMINISTIC TOOLS, HITL DERIVATION &amp; SQL AUDIT LOGGING</text>
+
+  <!-- Step 1: Probabilistic Planner -->
+  <rect x="36" y="64" width="246" height="260" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">1 // PROBABILISTIC PLAN</text>
+  <rect x="52" y="106" width="214" height="88" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="159" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">LLM Query Planner</text>
+  <text x="159" y="152" text-anchor="middle" font-size="10.5" fill="#334155">Interprets business intent &amp;</text>
+  <text x="159" y="168" text-anchor="middle" font-size="10.5" fill="#334155">selects typed tool sequence</text>
+  <rect x="52" y="210" width="214" height="96" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="66" y="232" font-size="11" font-weight="700" fill="#111315">Why Not Raw Codegen?</text>
+  <text x="66" y="250" font-size="10.5" fill="#475569">Built before embedded code</text>
+  <text x="66" y="266" font-size="10.5" fill="#475569">interpreters; prevents CRS</text>
+  <text x="66" y="282" font-size="10.5" fill="#475569">bugs &amp; syntax failures</text>
+
+  <line x1="282" y1="194" x2="322" y2="194" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 2: Deterministic Coded Tools -->
+  <rect x="328" y="64" width="276" height="260" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.3" />
+  <text x="344" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">2 // DETERMINISTIC TOOLS</text>
+  <rect x="344" y="106" width="244" height="200" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="360" y="128" font-size="12" font-weight="700" fill="#111315">Pre-Coded Spatial Primitives</text>
+  <text x="360" y="152" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• spatial_intersection_join()</text>
+  <text x="360" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• buffer() &amp; metric_area()</text>
+  <text x="360" y="192" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• spatial_join() &amp; clip() ops</text>
+  <text x="360" y="212" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• EPSG:3414 SVY21 enforcement</text>
+  <line x1="360" y1="228" x2="572" y2="228" stroke="#E2E8F0" />
+  <text x="360" y="248" font-size="10.5" fill="#475569">100% deterministic GeoPandas /</text>
+  <text x="360" y="264" font-size="10.5" fill="#475569">Shapely 2.0 / PyProj math with</text>
+  <text x="360" y="280" font-size="10.5" fill="#475569">sliver-area noise filtering</text>
+
+  <line x1="604" y1="194" x2="644" y2="194" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 3: Human-in-the-Loop (HITL) Verification -->
+  <rect x="650" y="64" width="268" height="260" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3" />
+  <text x="666" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">3 // HUMAN-IN-THE-LOOP (HITL)</text>
+  <rect x="666" y="106" width="236" height="200" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="682" y="128" font-size="12" font-weight="700" fill="#1E3A8A">Full Derivation Transparency</text>
+  <text x="682" y="150" font-size="10.5" fill="#334155">Officers inspect exactly how</text>
+  <text x="682" y="166" font-size="10.5" fill="#334155">every answer was produced:</text>
+  <text x="682" y="190" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">✓ Selected layers &amp; tables</text>
+  <text x="682" y="210" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">✓ Generated SQL &amp; filters</text>
+  <text x="682" y="230" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">✓ Spatial tools invoked</text>
+  <text x="682" y="250" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">✓ Interactive Folium map</text>
+  <text x="682" y="280" font-size="10" fill="#1D4ED8">Builds trust over "black-box" AI</text>
+
+  <line x1="918" y1="194" x2="958" y2="194" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Step 4: Query & SQL Audit Logging -->
+  <rect x="964" y="64" width="200" height="260" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="980" y="88" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">4 // AUDIT LOGGING</text>
+  <rect x="980" y="106" width="168" height="200" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="994" y="128" font-size="12" font-weight="700" fill="#111315">Continuous Learning</text>
+  <text x="994" y="152" font-size="10.5" fill="#475569">Persists every run:</text>
+  <text x="994" y="176" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• Raw user query</text>
+  <text x="994" y="196" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• LLM-generated SQL</text>
+  <text x="994" y="216" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• Tool args &amp; retries</text>
+  <line x1="994" y1="234" x2="1134" y2="234" stroke="#E2E8F0" />
+  <text x="994" y="254" font-size="10.5" fill="#475569">Feeds error analysis,</text>
+  <text x="994" y="270" font-size="10.5" fill="#475569">metadata tuning &amp;</text>
+  <text x="994" y="286" font-size="10.5" fill="#475569">future eval suites</text>
+
+  <!-- Feedback Loop Bar at bottom -->
+  <rect x="36" y="348" width="1128" height="76" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="56" y="374" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">PROVEN VALUE (PoC + PoV)</text>
+  <text x="56" y="398" font-size="11.5" fill="#334155">Demonstrated to skeptical stakeholders that LLMs can reliably bridge multi-source metadata—while keeping humans in full control of data derivation.</text>
+</svg>

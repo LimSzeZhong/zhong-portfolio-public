@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" fill="none">
+  <rect width="680" height="260" rx="6" fill="#FFFFFF"/>
+  <!-- Axes -->
+  <line x1="64" y1="28" x2="64" y2="218" stroke="#D9D6CE" stroke-width="1.5"/>
+  <line x1="64" y1="218" x2="620" y2="218" stroke="#D9D6CE" stroke-width="1.5"/>
+  <text x="26" y="130" transform="rotate(-90 26 130)" text-anchor="middle" fill="#525860" font-family="monospace" font-size="11">PRICE</text>
+  <text x="342" y="242" text-anchor="middle" fill="#525860" font-family="monospace" font-size="11">HOLDING HORIZON (t0 → t_max)</text>
+
+  <!-- Upper Profit-Take Barrier -->
+  <line x1="120" y1="68" x2="490" y2="68" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="500" y="72" fill="#1D4ED8" font-family="monospace" font-size="11" font-weight="700">UPPER BARRIER (+1 Take Profit)</text>
+
+  <!-- Entry Baseline -->
+  <line x1="120" y1="130" x2="490" y2="130" stroke="#D9D6CE" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="120" cy="130" r="5" fill="#111315"/>
+  <text x="82" y="134" fill="#111315" font-family="monospace" font-size="10" font-weight="600">t0</text>
+
+  <!-- Lower Stop-Loss Barrier -->
+  <line x1="120" y1="190" x2="490" y2="190" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="500" y="194" fill="#B91C1C" font-family="monospace" font-size="11" font-weight="700">LOWER BARRIER (-1 Stop Loss)</text>
+
+  <!-- Vertical Time Barrier -->
+  <line x1="490" y1="54" x2="490" y2="204" stroke="#525860" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="490" y="44" text-anchor="middle" fill="#525860" font-family="monospace" font-size="10" font-weight="600">VERTICAL BARRIER (0 Hold)</text>
+
+  <!-- Example Price Path Hitting Upper Barrier -->
+  <polyline points="120,130 165,142 210,118 255,126 300,98 345,104 390,68" stroke="#1D4ED8" stroke-width="2.5" fill="none"/>
+  <circle cx="390" cy="68" r="6" fill="#1D4ED8"/>
+  <text x="390" y="54" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="10" font-weight="700">EVENT TRIGGER (+1)</text>
+</svg>

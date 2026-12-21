@@ -1,0 +1,354 @@
+---
+import { getThemeCssVariables, themeConfig } from '@/config/theme.config';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  surface?: 'grid' | 'white';
+  immersivePanels?: boolean;
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = 'Lim Sze Zhong — Applied AI & Transformation Lead',
+  description = 'Bridging messy real-world operations and governed operational AI through rapid Proof of Value (POV) and enterprise adoption.',
+  surface = 'grid',
+  immersivePanels = false,
+  ogImage = '/images/og-cover.jpg',
+  noIndex = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const siteOrigin = Astro.site ?? new URL('https://limsz.com');
+const canonicalUrl = new URL(currentPath, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+const portraitUrl = new URL('/images/portrait-hero.jpg', siteOrigin).toString();
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Lim Sze Zhong',
+    url: siteOrigin.toString().replace(/\/$/, ''),
+    jobTitle: 'Applied AI & Transformation Lead',
+    description,
+    image: portraitUrl,
+    sameAs: [
+      'https://linkedin.limsz.com',
+      'https://limszezhong.medium.com/',
+      'https://public.tableau.com/app/profile/sze.zhong.lim',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Lim Sze Zhong — Portfolio',
+    url: siteOrigin.toString().replace(/\/$/, ''),
+  },
+];
+
+const panelNavItems = [
+  { index: 0, label: '01 Intro', href: '/', matchPrefix: '/' },
+  { index: 1, label: '02 Experience', href: '/experience', matchPrefix: '/experience' },
+  { index: 2, label: '03 Education', href: '/education', matchPrefix: '/education' },
+  { index: 3, label: '04 Builds', href: '/#builds', matchPrefix: '/builds' },
+  { index: 4, label: '05 Writing', href: '/#writing', matchPrefix: '/writing' },
+];
+
+const cssVars = getThemeCssVariables(themeConfig);
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const isProd = import.meta.env.PROD;
+---
+
+<!doctype html>
+<html lang="en" class={immersivePanels ? 'immersive-panels-active' : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+    <title>{title}</title>
+
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lim Sze Zhong" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Fonts: Editorial Precision (Plus Jakarta Sans + IBM Plex Sans + IBM Plex Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Inject centralized theme tokens into :root -->
+    <style set:html={`:root { ${Object.entries(cssVars).map(([k, v]) => `${k}: ${v};`).join(' ')} }`}></style>
+  </head>
+  <body class={`${immersivePanels ? 'bg-[#0B0F17]' : surface === 'white' ? 'bg-surface' : 'bg-blueprint-grid'} flex flex-col min-h-screen`}>
+    {immersivePanels ? (
+      <header
+        data-immersive-header
+        data-nav-theme="dark"
+        class="immersive-header fixed top-0 inset-x-0 z-40 border-b backdrop-blur-md transition-colors duration-300"
+      >
+        <div class="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <button
+            type="button"
+            data-jump-panel="0"
+            class="flex items-center gap-2.5 text-small font-semibold tracking-tight bg-transparent border-0 p-0 cursor-pointer text-current"
+          >
+            <span class="inline-block h-2 w-2 rounded-xs bg-blue-500" aria-hidden="true"></span>
+            <span>Lim Sze Zhong</span>
+          </button>
+
+          <nav aria-label="Panel Navigation" class="hidden lg:flex items-center gap-1">
+            {panelNavItems.map((item) => (
+              <button
+                type="button"
+                data-jump-panel={item.index}
+                data-nav-pill={item.index}
+                class={`rounded-full px-3 py-1 tabular-mono text-[0.75rem] uppercase tracking-wider transition-all cursor-pointer border ${
+                  item.index === 0 ? 'nav-pill-active' : 'nav-pill-idle'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <span
+              id="scene-counter"
+              class="nav-counter rounded-full border px-2.5 py-0.5 tabular-mono text-[0.75rem] uppercase tracking-widest transition-colors"
+            >
+              01 / 05
+            </span>
+            <a
+              href="https://linkedin.limsz.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full bg-blue-600 px-3.5 py-1.5 tabular-mono text-[0.75rem] font-medium uppercase tracking-wider text-white hover:bg-blue-500 transition-colors no-underline"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </header>
+    ) : (
+      <header
+        data-nav-theme="light"
+        class="immersive-header sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-300"
+      >
+        <div class="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <a href="/" class="flex items-center gap-2.5 text-small font-semibold tracking-tight text-current no-underline">
+            <span class="inline-block h-2 w-2 rounded-xs bg-blue-500" aria-hidden="true"></span>
+            <span>Lim Sze Zhong</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+            {panelNavItems.map((item) => {
+              const isActive =
+                item.matchPrefix === '/'
+                  ? currentPath === '/'
+                  : currentPath.startsWith(item.matchPrefix);
+              return (
+                <a
+                  href={item.href}
+                  class={`rounded-full px-3 py-1 tabular-mono text-[0.75rem] uppercase tracking-wider transition-all border no-underline ${
+                    isActive ? 'nav-pill-active' : 'nav-pill-idle'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a
+              href="https://linkedin.limsz.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full bg-blue-600 px-3.5 py-1.5 tabular-mono text-[0.75rem] font-medium uppercase tracking-wider text-white hover:bg-blue-500 transition-colors no-underline"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+        <div class="h-[2px] w-full bg-transparent overflow-hidden" aria-hidden="true">
+          <div id="scroll-progress" class="h-full w-0 bg-accent transition-[width] duration-75 ease-out"></div>
+        </div>
+      </header>
+    )}
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    {!immersivePanels && (
+      <footer class="border-t border-border bg-surface">
+        <div class="mx-auto flex max-w-[88rem] flex-col gap-3 px-5 py-7 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-5 tabular-mono text-mono text-ink-muted">
+            <a href="https://linkedin.limsz.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors no-underline">LinkedIn ↗</a>
+            <a href="https://limszezhong.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors no-underline">Medium ↗</a>
+            <a href="https://public.tableau.com/app/profile/sze.zhong.lim" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors no-underline">Tableau Public ↗</a>
+          </div>
+          <p class="text-small text-ink-muted m-0">
+            &copy; {new Date().getFullYear()} Lim Sze Zhong. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    )}
+
+    {isProd && cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
+    {!immersivePanels && (
+      <script>
+        const bar = document.getElementById('scroll-progress');
+        if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let ticking = false;
+          const update = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+            bar.style.width = `${pct.toFixed(1)}%`;
+            ticking = false;
+          };
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                requestAnimationFrame(update);
+                ticking = true;
+              }
+            },
+            { passive: true }
+          );
+          update();
+        }
+      </script>
+    )}
+    <script is:inline>
+      (() => {
+        const h = location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1') return;
+
+        const pageId = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        const startTime = Date.now();
+        let maxScroll = 0;
+        let leftSent = false;
+
+        const send = (payload) => {
+          const body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            const ok = navigator.sendBeacon('/api/beacon', new Blob([body], { type: 'application/json' }));
+            if (ok) return;
+          }
+          fetch('/api/beacon', {
+            method: 'POST',
+            body,
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+          }).catch(() => {});
+        };
+
+        let browserTz = '';
+        try {
+          browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch {}
+
+        const nav = navigator;
+        const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+        const darkMq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+        send({
+          page_id: pageId,
+          event_type: 'pageview',
+          path: location.pathname,
+          browser_tz: browserTz,
+          language: nav.language || '',
+          screen_w: window.screen ? window.screen.width : null,
+          screen_h: window.screen ? window.screen.height : null,
+          viewport_w: window.innerWidth || null,
+          viewport_h: window.innerHeight || null,
+          dpr: window.devicePixelRatio || 1,
+          cpu_cores: nav.hardwareConcurrency || null,
+          device_memory: nav.deviceMemory || null,
+          touch_points: typeof nav.maxTouchPoints === 'number' ? nav.maxTouchPoints : null,
+          color_scheme: darkMq ? (darkMq.matches ? 'dark' : 'light') : '',
+          connection_type: conn && conn.effectiveType ? String(conn.effectiveType) : '',
+        });
+
+        const updateScroll = () => {
+          const doc = document.documentElement;
+          const total = doc.scrollHeight - window.innerHeight;
+          const pct = total > 0 ? Math.round(((window.scrollY || 0) / total) * 100) : 100;
+          if (pct > maxScroll) maxScroll = Math.min(100, Math.max(0, pct));
+        };
+        window.addEventListener('scroll', updateScroll, { passive: true });
+
+        document.addEventListener('click', (e) => {
+          const el = e.target && e.target.closest ? e.target : null;
+          if (!el) return;
+
+          const qv = el.closest('[data-quick-view]');
+          if (qv) {
+            send({
+              page_id: pageId,
+              event_type: 'quick_view',
+              path: location.pathname,
+              target: qv.getAttribute('data-quick-view') || '',
+              label: 'Quick View',
+            });
+            return;
+          }
+
+          const link = el.closest('a[href]');
+          if (link && link.hostname && link.hostname !== h) {
+            send({
+              page_id: pageId,
+              event_type: 'outbound_click',
+              path: location.pathname,
+              target: link.href,
+              label: (link.textContent || '').trim().slice(0, 128),
+            });
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && !leftSent) {
+            leftSent = true;
+            updateScroll();
+            send({
+              page_id: pageId,
+              event_type: 'page_leave',
+              path: location.pathname,
+              duration_ms: Date.now() - startTime,
+              scroll_depth: maxScroll,
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

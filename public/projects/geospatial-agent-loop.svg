@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="700" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="80" x2="1200" y2="80" />
+    <line x1="0" y1="160" x2="1200" y2="160" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="0" y1="320" x2="1200" y2="320" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="480" x2="1200" y2="480" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="0" y1="640" x2="1200" y2="640" />
+    <line x1="200" y1="0" x2="200" y2="700" />
+    <line x1="400" y1="0" x2="400" y2="700" />
+    <line x1="600" y1="0" x2="600" y2="700" />
+    <line x1="800" y1="0" x2="800" y2="700" />
+    <line x1="1000" y1="0" x2="1000" y2="700" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">AGENT ORCHESTRATION // PROBABILISTIC LLM PLANNING + DETERMINISTIC GEOSPATIAL TOOLS</text>
+  <text x="1164" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748B">GEOPANDAS · SHAPELY 2.0 · PYPROJ · FOLIUM</text>
+
+  <!-- ZONE 1: BUSINESS QUERY & LAYER SELECTION -->
+  <rect x="36" y="52" width="1128" height="108" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="72" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">01 // BUSINESS QUERY &amp; METADATA LAYER SELECTION</text>
+
+  <rect x="56" y="86" width="320" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="216" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#111315">Non-Technical Officer Query</text>
+  <text x="216" y="126" text-anchor="middle" font-size="10.5" fill="#475569">Bridges spatial location + operational text records</text>
+
+  <line x1="376" y1="115" x2="430" y2="115" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <rect x="436" y="86" width="368" height="58" rx="4" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="620" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Supervisor Agent (Probabilistic Planner)</text>
+  <text x="620" y="126" text-anchor="middle" font-size="10.5" fill="#334155">Selects target spatial layer &amp; operational table</text>
+
+  <line x1="804" y1="115" x2="858" y2="115" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <rect x="864" y="86" width="280" height="58" rx="4" fill="#F8FAFC" stroke="#111315" />
+  <text x="1004" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111315">table_metadata.json</text>
+  <text x="1004" y="126" text-anchor="middle" font-size="10.5" fill="#475569">Schema catalog + runtime profiling</text>
+
+  <!-- Arrow down to Zone 2 -->
+  <line x1="620" y1="160" x2="620" y2="188" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- ZONE 2: SUB-AGENT EXECUTION & RETRY LOOP -->
+  <rect x="36" y="192" width="1128" height="328" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.4" />
+  <text x="52" y="213" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">02 // SCOPED SUB-AGENT EXECUTION &amp; SELF-HEALING RETRY LOOP</text>
+
+  <!-- Left Sub-Agent: Relational / DB Probing -->
+  <rect x="56" y="228" width="464" height="202" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="74" y="252" font-size="13" font-weight="700" fill="#111315">Relational &amp; DB Probing Sub-Agent</text>
+  <text x="74" y="270" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Operational Textual Records</text>
+
+  <text x="74" y="296" font-size="11" fill="#334155">• Built-in DB value-inspection tools probe actual column values</text>
+  <text x="74" y="316" font-size="11" fill="#334155">• Progressive SQL LIKE keyword search handles inconsistent terms</text>
+  <text x="74" y="336" font-size="11" fill="#334155">• Pre-aggregates operational counts before joining to geometry</text>
+  <text x="74" y="356" font-size="11" fill="#334155">• Prompt-injection delimiter isolation on user-supplied strings</text>
+
+  <rect x="74" y="376" width="428" height="38" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="288" y="399" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">Returns filtered operational keys + GeoDataFrame ref</text>
+
+  <!-- Bidirectional arrow between Relational and Spatial -->
+  <line x1="520" y1="329" x2="574" y2="329" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Right Sub-Agent: Spatial Topology (Pre-Coded Tools) -->
+  <rect x="580" y="228" width="564" height="202" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="598" y="252" font-size="13" font-weight="700" fill="#1E3A8A">Spatial Topology Sub-Agent (Pre-Coded Tools)</text>
+  <text x="598" y="270" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Built pre-code-interpreter · Deterministic GeoPandas / Shapely 2.0 / PyProj</text>
+
+  <text x="598" y="296" font-size="11" fill="#1E293B">• Coded spatial primitives: spatial_intersection_join, buffer, area, clip</text>
+  <text x="598" y="316" font-size="11" fill="#1E293B">• Automatic planar CRS reprojection (EPSG:3414 SVY21) + sliver filtering</text>
+  <text x="598" y="336" font-size="11" fill="#1E293B">• Keeps raw polygon coordinates in Python GeoDataFrame memory</text>
+
+  <rect x="598" y="354" width="528" height="60" rx="4" fill="#FFFFFF" stroke="#93C5FD" />
+  <text x="862" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1E3A8A">In-Memory GeoDataFrame Reference (Zero Raw Polygon Bloat)</text>
+  <text x="862" y="396" text-anchor="middle" font-size="10.5" fill="#475569">LLM reasons over column schemas &amp; sample rows while preserving 100% geometry fidelity</text>
+
+  <!-- Retry Loop Bar at bottom of Zone 2 -->
+  <rect x="56" y="446" width="1088" height="58" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2" />
+  <text x="74" y="469" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#92400E">DIAGNOSTIC SELF-HEALING RETRY LOOP (METADATA GAPS &amp; LAYER RECOVERY)</text>
+  <text x="74" y="489" font-size="11" fill="#78350F">Empty sets, value mismatches, or wrong-layer selections return structured diagnostics → Supervisor probes DB values, relaxes LIKE patterns, or switches layers.</text>
+
+  <!-- Arrow down to Zone 3 -->
+  <line x1="620" y1="520" x2="620" y2="552" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- ZONE 3: COMBINED GEOSPATIAL + TEXTUAL OUTPUT -->
+  <rect x="36" y="556" width="1128" height="108" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="576" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">03 // UNIFIED GEOSPATIAL + OPERATIONAL OUTPUT</text>
+
+  <rect x="56" y="590" width="350" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="231" y="612" text-anchor="middle" font-size="12" font-weight="700" fill="#111315">Visualization Sub-Agent</text>
+  <text x="231" y="629" text-anchor="middle" font-size="10.5" fill="#475569">Joins operational records back to spatial layers</text>
+
+  <line x1="406" y1="619" x2="460" y2="619" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <rect x="466" y="590" width="678" height="58" rx="4" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="805" y="612" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Interactive Multi-Layer Folium Map + Structured Analytical Table</text>
+  <text x="805" y="629" text-anchor="middle" font-size="10.5" fill="#334155">Business users inspect combined spatial &amp; textual insights directly—no GIS expertise or SQL required</text>
+</svg>

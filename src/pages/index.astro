@@ -1,0 +1,1332 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCardVisual from '@/components/ProjectCardVisual.astro';
+import { getOrderedPublishedBuilds } from '@/lib/builds';
+
+const workEntries = await getOrderedPublishedBuilds();
+
+// Duplicate once so the GSAP infinite card slider track is symmetrically filled
+const sliderCards = [...workEntries, ...workEntries];
+
+const writingEntries = (await getCollection('writing')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const themeGroups = [
+  'Applied AI & ML Systems',
+  'Data Engineering & Systems',
+  'Transformation & Governance',
+] as const;
+
+const themeShortLabels: Record<(typeof themeGroups)[number], string> = {
+  'Applied AI & ML Systems': 'Applied AI & ML',
+  'Data Engineering & Systems': 'Data Engineering',
+  'Transformation & Governance': 'Transformation',
+};
+
+const currentYear = new Date().getFullYear();
+const leadershipYears = currentYear - 2014;
+const aiYears = currentYear - 2023;
+
+const sectorRows = [
+  {
+    sector: 'Public Sector',
+    roles: [{ title: 'Analytics Manager cum AI Engineer', href: '/experience#sla' }],
+    period: 'Dec 2024 – Present',
+    logos: [{ src: '/logos/sla.png', alt: 'Singapore Land Authority', href: '/experience#sla' }],
+  },
+  {
+    sector: 'Banking',
+    roles: [
+      { title: 'Risk Analyst', href: '/experience#dbs' },
+      { title: 'Data Scientist', href: '/experience#dbs' },
+    ],
+    period: 'Feb 2023 – Dec 2024',
+    logos: [{ src: '/logos/dbs.svg', alt: 'DBS Bank', href: '/experience#dbs' }],
+  },
+  {
+    sector: 'Engineering',
+    roles: [
+      { title: 'Consultant Resident Engineer', href: '/experience#surbana-jurong' },
+      { title: 'Contractor Project Manager', href: '/experience#wee-hur' },
+      { title: 'Contractor Site Manager', href: '/experience#china-construction' },
+    ],
+    period: 'Feb 2014 – Jan 2023',
+    logos: [
+      { src: '/logos/sj.svg', alt: 'Surbana Jurong', href: '/experience#surbana-jurong' },
+      { src: '/logos/weehur.svg', alt: 'Wee Hur', href: '/experience#wee-hur' },
+      { src: '/logos/cc.svg', alt: 'China Construction', href: '/experience#china-construction' },
+    ],
+  },
+];
+
+const experiencePhotos = [
+  {
+    src: '/images/speaking-sla.jpg',
+    alt: 'Lim Sze Zhong presenting at the Singapore Land Authority podium',
+    title: 'Singapore Land Authority',
+    subtitle: 'Public-Sector Applied AI',
+  },
+  {
+    src: '/images/engineering-precast.jpg',
+    alt: 'Lim Sze Zhong inspecting precast rebar cage with engineering drawings on site',
+    title: 'Surbana Jurong',
+    subtitle: 'Civil & Precast Engineering',
+  },
+];
+
+const educationRows = [
+  {
+    qualification: 'Master of Technology in Enterprise Business Analytics',
+    institution: 'National University of Singapore',
+    achievement: "CEO's Honour List",
+    achievementSub: '',
+    logo: '/logos/nus.svg',
+  },
+  {
+    qualification: 'Specialist Diploma in Data Analytics and Data Engineering',
+    institution: 'DigiPen Institute of Technology Singapore',
+    achievement: '99.24% Overall Grade',
+    achievementSub: '100% in 4 of 8 modules',
+    logo: '/logos/digipen.png',
+  },
+  {
+    qualification: 'Specialist Diploma in Data Science (Predictive Analysis)',
+    institution: 'Singapore Polytechnic',
+    achievement: 'CGPA 4.0 / 4.0',
+    achievementSub: '3 Distinctions, 1 A',
+    logo: '/logos/sp.png',
+  },
+  {
+    qualification: 'Specialist Diploma in Data Science (Data Analytics)',
+    institution: 'Singapore Polytechnic',
+    achievement: 'CGPA 4.0 / 4.0',
+    achievementSub: '4 Distinctions',
+    logo: '/logos/sp.png',
+  },
+  {
+    qualification: 'Bachelor of Engineering (Civil & Construction) (Hons)',
+    institution: 'Curtin University',
+    achievement: "Dean's List",
+    achievementSub: '4 Modules · Best Presentation',
+    logo: '/logos/curtin.svg',
+  },
+];
+
+const serializedBuilds = workEntries.map((entry) => ({
+  slug: entry.slug,
+  title: entry.data.title,
+  tag: entry.data.tags[0] ?? 'System Build',
+  timeframe: entry.data.timeframe,
+  orgContext: entry.data.orgContext,
+  heroStatement: entry.data.heroStatement,
+  stack: entry.data.stack,
+  coverImage: entry.data.coverImage ?? '',
+  coverAlt: entry.data.coverAlt ?? entry.data.title,
+}));
+---
+
+<BaseLayout immersivePanels={true}>
+  <div class="panels-wrapper relative w-full">
+    <!-- PANEL 01: Name (Typewriter) + Connect on LinkedIn + Photo + 2-Line KPI Cards -->
+    <section
+      id="intro"
+      data-panel-index="0"
+      data-panel-theme="dark"
+      class="panel relative w-full min-h-[100svh] bg-[#0B0F17] text-[#F8FAFC] panel-grid-dark flex flex-col justify-between px-5 pt-20 pb-8 sm:px-8 lg:pt-20 lg:pb-6"
+    >
+      <div
+        class="pointer-events-none absolute -top-28 right-1/4 h-96 w-96 rounded-full bg-blue-600/15 blur-[120px]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute bottom-0 left-1/6 h-72 w-72 rounded-full bg-indigo-500/10 blur-[110px]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-[88rem] my-auto">
+        <!-- Top Eyebrow -->
+        <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300">
+          01 // Applied AI &amp; Transformation Lead
+        </span>
+
+        <!-- Middle Row: Compact Framed Portrait (Left) + Name, Bio & CTAs (Right) -->
+        <div class="mt-5 flex flex-col md:flex-row md:items-center gap-6 lg:gap-10">
+          <div class="w-44 sm:w-48 lg:w-[13.5rem] shrink-0 rounded-2xl border border-white/15 bg-white/[0.035] p-2 shadow-2xl shadow-black/50 backdrop-blur-sm">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-900">
+              <img
+                src="/images/portrait-hero.jpg"
+                alt="Portrait of Lim Sze Zhong"
+                class="h-full w-full object-cover object-top"
+                loading="eager"
+              />
+              <div
+                class="pointer-events-none absolute inset-0"
+                style="background: radial-gradient(circle at 50% 42%, transparent 48%, rgba(11, 15, 23, 0.78) 100%);"
+                aria-hidden="true"
+              ></div>
+              <div class="absolute left-2.5 bottom-2.5">
+                <span class="rounded-md border border-white/15 bg-black/55 px-2.5 py-1 tabular-mono text-[0.72rem] uppercase tracking-wider text-slate-200 backdrop-blur-md">
+                  Singapore
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <h1 class="font-heading font-bold tracking-tight text-white leading-[1.06] text-[clamp(2.4rem,1.7rem+3.2vw,4.25rem)] min-h-[1.12em]">
+              <span data-typewriter="Lim Sze Zhong">Lim Sze Zhong</span><span class="typing-cursor" aria-hidden="true"></span>
+            </h1>
+
+            <p class="mt-3 max-w-[54rem] text-[1.02rem] sm:text-[1.15rem] lg:text-[1.25rem] text-slate-300 leading-relaxed">
+              Bridging messy real-world operations and governed operational AI, delivering end-to-end AI systems,
+              enterprise platform clearances, and ground-up organizational adoption.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="https://linkedin.limsz.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 tabular-mono text-[0.875rem] font-medium text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-500 hover:-translate-y-0.5 no-underline"
+              >
+                <span>Connect on LinkedIn</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/about"
+                class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 tabular-mono text-[0.875rem] font-medium text-slate-200 transition-colors hover:border-white/35 hover:bg-white/10 no-underline"
+              >
+                <span>More About Me</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button
+                type="button"
+                data-jump-panel="1"
+                class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-transparent px-4 py-3 tabular-mono text-[0.875rem] font-medium text-slate-300 transition-colors hover:border-white/35 hover:text-white cursor-pointer"
+              >
+                <span>Explore Chapters</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: 3 Separate Centered KPI Cards -->
+        <div
+          class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-5"
+          data-kpi-strip
+        >
+          <div class="rounded-xl border border-white/12 border-t-2 border-t-blue-500/60 bg-[#111827]/90 px-5 py-5 lg:px-7 lg:py-7 shadow-lg shadow-black/25 transition-all hover:border-blue-400/50 hover:bg-[#162033] hover:-translate-y-0.5 flex flex-col items-center text-center">
+            <div class="min-h-[2.2em] flex items-center justify-center tabular-mono text-[0.8rem] lg:text-[0.9rem] uppercase tracking-wider text-blue-300 leading-snug">
+              Project &amp; Team Leadership
+            </div>
+            <div class="mt-2 mb-3 flex items-baseline justify-center gap-1.5 tabular-mono text-[2.5rem] sm:text-[3rem] lg:text-[3.5rem] leading-none font-bold text-white">
+              <span><span data-countup={leadershipYears}>{leadershipYears}</span><span class="text-blue-400">+</span></span>
+              <span class="text-[1.1rem] lg:text-[1.35rem] font-medium text-slate-400">yrs</span>
+            </div>
+            <div class="text-[0.9rem] lg:text-[1.05rem] leading-snug">
+              <span class="block font-semibold text-slate-100">Since 2014</span>
+              <span class="block mt-0.5 text-slate-300">Engineering &amp; Public Sector</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-white/12 border-t-2 border-t-blue-500/60 bg-[#111827]/90 px-5 py-5 lg:px-7 lg:py-7 shadow-lg shadow-black/25 transition-all hover:border-blue-400/50 hover:bg-[#162033] hover:-translate-y-0.5 flex flex-col items-center text-center">
+            <div class="min-h-[2.2em] flex items-center justify-center tabular-mono text-[0.8rem] lg:text-[0.9rem] uppercase tracking-wider text-blue-300 leading-snug">
+              Applied AI &amp; Solutioning
+            </div>
+            <div class="mt-2 mb-3 flex items-baseline justify-center gap-1.5 tabular-mono text-[2.5rem] sm:text-[3rem] lg:text-[3.5rem] leading-none font-bold text-white">
+              <span><span data-countup={aiYears}>{aiYears}</span><span class="text-blue-400">+</span></span>
+              <span class="text-[1.1rem] lg:text-[1.35rem] font-medium text-slate-400">yrs</span>
+            </div>
+            <div class="text-[0.9rem] lg:text-[1.05rem] leading-snug">
+              <span class="block font-semibold text-slate-100">Since 2023</span>
+              <span class="block mt-0.5 text-slate-300">GenAI, ML &amp; Analytics</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-white/12 border-t-2 border-t-blue-500/60 bg-[#111827]/90 px-5 py-5 lg:px-7 lg:py-7 shadow-lg shadow-black/25 transition-all hover:border-blue-400/50 hover:bg-[#162033] hover:-translate-y-0.5 flex flex-col items-center text-center">
+            <div class="min-h-[2.2em] flex items-center justify-center tabular-mono text-[0.8rem] lg:text-[0.9rem] uppercase tracking-wider text-blue-300 leading-snug">
+              AI Enablement &amp; Mentorship
+            </div>
+            <div class="mt-2 mb-3 flex items-baseline justify-center tabular-mono text-[2.5rem] sm:text-[3rem] lg:text-[3.5rem] leading-none font-bold text-white">
+              <span class="text-blue-400">&gt;</span><span data-countup="15">15</span>
+            </div>
+            <div class="text-[0.9rem] lg:text-[1.05rem] leading-snug">
+              <span class="block font-semibold text-slate-100">Officers Mentored</span>
+              <span class="block mt-0.5 text-slate-300">SLA Data &amp; AI Champions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div class="relative z-10 mx-auto w-full max-w-[88rem] pt-3 flex items-center justify-between border-t border-white/10">
+        <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-slate-400">
+          Scroll to reveal layered chapters
+        </span>
+        <button
+          type="button"
+          data-jump-panel="1"
+          class="inline-flex items-center gap-2 tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300 hover:text-white transition-colors bg-transparent border-0 p-0 cursor-pointer"
+        >
+          <span>Experience</span>
+          <span class="scroll-cue-bounce inline-block" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANEL 02: Experience (Roles + Large Logos + 2-Photo Slider) -->
+    <section
+      id="experience"
+      data-panel-index="1"
+      data-panel-theme="light"
+      class="panel relative w-full min-h-[100svh] bg-[#F5F3EE] text-[#111315] panel-grid-light flex flex-col justify-center px-5 pt-20 pb-10 sm:px-8"
+    >
+      <div class="mx-auto w-full max-w-[88rem]">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#D9D6CE] pb-3 mb-6">
+          <div>
+            <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-[#1D4ED8]">
+              02 // Cross-Industry Trajectory
+            </span>
+            <h2 class="mt-1 text-h2 font-bold text-[#111315]">Experience</h2>
+          </div>
+          <a
+            href="/experience"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8]/30 bg-[#1D4ED8]/5 px-4 py-1.5 tabular-mono text-[0.75rem] uppercase tracking-wider text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white transition-colors no-underline"
+          >
+            Full Role Details →
+          </a>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <!-- Left 8 Cols: Clean Roles + Widened, Larger Company Logos (Per-Role & Per-Company Links) -->
+          <div class="lg:col-span-8 flex flex-col justify-between rounded-xl border border-[#D9D6CE] bg-white px-5 py-2 sm:px-8 shadow-sm">
+            <div class="divide-y divide-[#E7E4DC] flex-1 flex flex-col justify-between">
+              {sectorRows.map((row) => (
+                <div class="grid grid-cols-1 gap-4 py-5 lg:py-6 md:grid-cols-12 md:items-center">
+                  <div class="md:col-span-4 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-[#1D4ED8] font-semibold">
+                        {row.sector}
+                      </span>
+                      <span class="tabular-mono text-[0.75rem] text-[#525860]">
+                        · {row.period}
+                      </span>
+                    </div>
+                    <div class="mt-2 space-y-1.5 leading-snug">
+                      {row.roles.map((role) => (
+                        <a
+                          href={role.href}
+                          class="block text-[1.08rem] font-semibold text-[#111315] hover:text-[#1D4ED8] transition-colors no-underline"
+                        >
+                          {role.title}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-8 flex flex-wrap items-center justify-start md:justify-end gap-3.5">
+                    {row.logos.map((logo) => (
+                      <a
+                        href={logo.href}
+                        aria-label={`View ${logo.alt} experience details`}
+                        class="group/logo block no-underline"
+                      >
+                        <img
+                          src={logo.src}
+                          alt={logo.alt}
+                          class={
+                            row.logos.length > 1
+                              ? 'h-20 w-36 xl:h-24 xl:w-44 rounded-lg border border-[#E2DFD7] bg-white px-3 py-2 object-contain transition-all duration-200 group-hover/logo:border-[#1D4ED8] group-hover/logo:scale-[1.03]'
+                              : 'h-20 w-48 xl:h-24 xl:w-52 rounded-lg border border-[#E2DFD7] bg-white px-4 py-2.5 object-contain transition-all duration-200 group-hover/logo:border-[#1D4ED8] group-hover/logo:scale-[1.03]'
+                          }
+                          loading="lazy"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Multi-Photo Slider (Tightly Cropped & Balanced Height) -->
+          <div
+            class="lg:col-span-4 flex flex-col justify-between rounded-xl border border-[#D9D6CE] bg-white p-3.5 shadow-sm"
+            data-exp-slider
+          >
+            <div class="relative aspect-[4/3] lg:aspect-auto lg:h-[23rem] w-full overflow-hidden rounded-lg bg-[#EAE6DD]">
+              {experiencePhotos.map((photo, idx) => (
+                <div
+                  data-exp-slide={idx}
+                  class={`absolute inset-0 transition-opacity duration-500 ${
+                    idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                  }`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    class="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+
+              <!-- Prev / Next overlay controls -->
+              <div class="absolute inset-x-2.5 top-1/2 -translate-y-1/2 z-20 flex items-center justify-between pointer-events-none">
+                <button
+                  type="button"
+                  data-exp-prev
+                  aria-label="Previous experience photo"
+                  class="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 transition-colors cursor-pointer"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  data-exp-next
+                  aria-label="Next experience photo"
+                  class="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 transition-colors cursor-pointer"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-3 px-1">
+              <div class="min-w-0">
+                <div data-exp-title class="text-[0.92rem] font-semibold text-[#111315] truncate">
+                  {experiencePhotos[0].title}
+                </div>
+                <div data-exp-subtitle class="tabular-mono text-[0.72rem] uppercase tracking-wider text-[#525860] truncate">
+                  {experiencePhotos[0].subtitle}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                {experiencePhotos.map((_, idx) => (
+                  <button
+                    type="button"
+                    data-exp-dot={idx}
+                    aria-label={`Show experience photo ${idx + 1}`}
+                    class={`h-2 rounded-full transition-all cursor-pointer border-0 p-0 ${
+                      idx === 0 ? 'w-5 bg-[#1D4ED8]' : 'w-2 bg-[#D9D6CE] hover:bg-[#525860]'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 03: Education Overview Only (Larger, Mobile-Friendly Typography) -->
+    <section
+      id="education"
+      data-panel-index="2"
+      data-panel-theme="dark"
+      class="panel relative w-full min-h-[100svh] bg-[#111827] text-[#F8FAFC] panel-grid-dark flex flex-col justify-center px-5 pt-20 pb-10 sm:px-8"
+    >
+      <div class="mx-auto w-full max-w-[88rem]">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/12 pb-3 mb-6">
+          <div>
+            <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300">
+              03 // Academic Qualifications
+            </span>
+            <h2 class="mt-1 text-h2 font-bold text-white">Education</h2>
+          </div>
+          <a
+            href="/education#certifications"
+            class="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/10 px-4 py-1.5 tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300 hover:bg-blue-500 hover:text-white transition-colors no-underline"
+          >
+            View Certifications &amp; Details →
+          </a>
+        </div>
+
+        <a
+          href="/education"
+          class="group block rounded-xl border border-white/12 bg-[#162033]/90 p-5 sm:p-7 no-underline transition-colors hover:border-blue-400/40"
+        >
+          <div class="divide-y divide-white/10">
+            {educationRows.map((edu) => (
+              <div class="py-3.5 sm:py-4 lg:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-4 min-w-0">
+                  <img
+                    src={edu.logo}
+                    alt={edu.institution}
+                    class="h-12 w-24 sm:h-14 sm:w-28 shrink-0 rounded-md border border-white/15 bg-white px-2 py-1.5 object-contain"
+                    loading="lazy"
+                  />
+                  <div class="min-w-0">
+                    <div class="text-[1.05rem] sm:text-[1.2rem] font-semibold text-white group-hover:text-blue-200 transition-colors leading-snug">
+                      {edu.qualification}
+                    </div>
+                    <div class="mt-0.5 text-[0.875rem] sm:text-[0.95rem] text-slate-300">
+                      {edu.institution}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sm:text-right shrink-0 pl-28 sm:pl-0">
+                  <span class="inline-block rounded-md border border-amber-400/35 bg-amber-400/10 px-3 py-1 tabular-mono text-[0.75rem] sm:text-[0.78rem] font-semibold text-amber-300">
+                    {edu.achievement}
+                  </span>
+                  {edu.achievementSub && (
+                    <div class="mt-1 tabular-mono text-[0.72rem] text-slate-400">
+                      {edu.achievementSub}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PANEL 04: Featured Builds (GSAP Infinite Card Slider, WhatsApp AI Diet Coach First) -->
+    <section
+      id="builds"
+      data-panel-index="3"
+      data-panel-theme="light"
+      class="panel relative w-full min-h-[100svh] bg-[#FAF9F6] text-[#111315] panel-grid-light flex flex-col justify-center px-5 pt-20 pb-8 sm:px-8"
+    >
+      <div class="mx-auto w-full max-w-[88rem]">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#D9D6CE] pb-3 mb-2">
+          <div>
+            <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-[#1D4ED8]">
+              04 // Production &amp; POV Systems
+            </span>
+            <h2 class="mt-0.5 text-h2 font-bold text-[#111315]">Featured Builds</h2>
+          </div>
+          <span
+            data-slider-counter
+            class="tabular-mono text-[0.75rem] uppercase tracking-wider text-[#525860]"
+          >
+            01 / 06 · Drag or use arrows
+          </span>
+        </div>
+
+        <!-- GSAP Infinite Card Slider Stage -->
+        <div class="builds-gallery">
+          <ul class="builds-cards">
+            {sliderCards.map((entry, idx) => (
+              <li
+                class="builds-card-item"
+                data-slider-item={idx % workEntries.length}
+              >
+                <article class="flex h-full flex-col justify-between rounded-2xl border border-[#D9D6CE] bg-white p-4 sm:p-5 shadow-xl shadow-black/5">
+                  <div class="select-none">
+                    {entry.data.coverImage ? (
+                      <div class="h-36 sm:h-40 lg:h-[11.5rem] w-full overflow-hidden rounded-xl border border-[#E5E2DA] bg-white">
+                        <img
+                          src={entry.data.coverImage}
+                          alt={entry.data.coverAlt ?? entry.data.title}
+                          class="h-full w-full object-cover object-top"
+                          draggable="false"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div class="h-36 sm:h-40 lg:h-[11.5rem] w-full overflow-hidden rounded-xl">
+                        <ProjectCardVisual slug={entry.slug} />
+                      </div>
+                    )}
+
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                      <span class="tabular-mono text-[0.72rem] uppercase tracking-wider text-[#1D4ED8] font-semibold">
+                        {entry.data.tags[0]}
+                      </span>
+                      <span class="tabular-mono text-[0.72rem] text-[#525860]">
+                        {entry.data.timeframe}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-1 text-[1.1rem] sm:text-[1.2rem] font-bold text-[#111315] leading-snug line-clamp-1">
+                      {entry.data.title}
+                    </h3>
+                    <p class="mt-1.5 text-[0.85rem] sm:text-[0.9rem] text-[#525860] leading-snug line-clamp-3 m-0">
+                      {entry.data.outcomeOneLiner}
+                    </p>
+                  </div>
+
+                  <div class="mt-3 pt-3 border-t border-[#E7E4DC] flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      data-quick-view={entry.slug}
+                      class="rounded-md border border-[#D9D6CE] bg-[#FAF9F6] px-3 py-1.5 tabular-mono text-[0.75rem] font-medium text-[#111315] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                    >
+                      Quick View
+                    </button>
+                    <a
+                      href={`/builds/${entry.slug}`}
+                      draggable="false"
+                      class="rounded-md bg-[#1D4ED8] px-3 py-1.5 tabular-mono text-[0.75rem] font-medium text-white hover:bg-[#1E40AF] transition-colors no-underline inline-flex items-center gap-1"
+                    >
+                      <span>Deep Dive</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <div class="builds-drag-proxy invisible absolute pointer-events-none"></div>
+        </div>
+
+        <!-- Slider Controls: Prev / Dots / Next -->
+        <div class="mt-2 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            data-slider-prev
+            aria-label="Previous build"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#D9D6CE] bg-white px-4 py-1.5 tabular-mono text-[0.75rem] font-medium uppercase tracking-wider text-[#111315] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors cursor-pointer shadow-xs"
+          >
+            ← Prev
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            {workEntries.map((entry, idx) => (
+              <button
+                type="button"
+                data-slider-dot={idx}
+                aria-label={`Show ${entry.data.title}`}
+                class={`h-2 rounded-full transition-all cursor-pointer border-0 p-0 ${
+                  idx === 0 ? 'w-6 bg-[#1D4ED8]' : 'w-2 bg-[#D9D6CE] hover:bg-[#525860]'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            data-slider-next
+            aria-label="Next build"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#D9D6CE] bg-white px-4 py-1.5 tabular-mono text-[0.75rem] font-medium uppercase tracking-wider text-[#111315] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors cursor-pointer shadow-xs"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 05: Writing (Mentoring Photo + Interactive Theme Tabs + Consistent Footer) -->
+    <section
+      id="writing"
+      data-panel-index="4"
+      data-panel-theme="dark"
+      class="panel relative w-full min-h-[100svh] bg-[#0E1116] text-[#F8FAFC] panel-grid-dark flex flex-col justify-between px-5 pt-20 pb-6 sm:px-8"
+    >
+      <div class="mx-auto w-full max-w-[88rem] my-auto">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/12 pb-3 mb-5">
+          <div>
+            <span class="tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300">
+              05 // Technical Writing &amp; Articles
+            </span>
+            <h2 class="mt-1 text-h2 font-bold text-white">Writing</h2>
+          </div>
+          <a
+            href="https://limszezhong.medium.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-blue-500/10 px-4 py-1.5 tabular-mono text-[0.75rem] uppercase tracking-wider text-blue-300 hover:bg-blue-500 hover:text-white transition-colors no-underline"
+          >
+            All Posts on Medium ↗
+          </a>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <!-- Left 4 Cols: Mentoring Talk Photo -->
+          <div class="lg:col-span-4 flex flex-col justify-between rounded-xl border border-white/12 bg-[#161B22] p-4 sm:p-5">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10 bg-black">
+                <img
+                  src="/images/mentoring-talk.jpg"
+                  alt="Lim Sze Zhong speaking and mentoring at an internal AI sharing session"
+                  class="h-full w-full object-cover object-center"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="mt-4 text-[1.05rem] font-semibold text-white">
+                Technical Writing &amp; Sharing
+              </h3>
+              <p class="mt-1.5 text-[0.875rem] text-slate-400 leading-relaxed m-0">
+                Practical write-ups on PySpark, model explainability, geospatial APIs, and enterprise AI adoption—shared alongside mentoring teams.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 8 Cols: Interactive Theme Tabs for All 14 Articles -->
+          <div class="lg:col-span-8 flex flex-col rounded-xl border border-white/12 bg-[#161B22] p-4 sm:p-6">
+            <div class="flex flex-wrap gap-1.5 border-b border-white/10 pb-3 mb-3" role="tablist" aria-label="Article Themes">
+              {themeGroups.map((group, idx) => {
+                const count = writingEntries.filter((p) => p.data.themeGroup === group).length;
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-writing-tab={group}
+                    class={`rounded-full border px-3 py-1.5 tabular-mono text-[0.75rem] transition-colors cursor-pointer ${
+                      idx === 0
+                        ? 'border-blue-400/50 bg-blue-500/20 text-blue-200'
+                        : 'border-white/12 bg-white/5 text-slate-400 hover:text-white hover:border-white/25'
+                    }`}
+                  >
+                    {themeShortLabels[group]} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div class="flex-1">
+              {themeGroups.map((group, idx) => {
+                const posts = writingEntries.filter((p) => p.data.themeGroup === group);
+                return (
+                  <div
+                    data-writing-panel={group}
+                    class={idx === 0 ? 'block' : 'hidden'}
+                  >
+                    <ul class="divide-y divide-white/10 m-0 p-0 list-none">
+                      {posts.map((post) => (
+                        <li class="py-2.5 lg:py-3 flex flex-col gap-1.5 sm:grid sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-3">
+                          <div>
+                            <span class="inline-block rounded border border-white/15 bg-white/5 px-2 py-0.5 tabular-mono text-[0.72rem] text-blue-300 whitespace-nowrap">
+                              {post.data.topicTag}
+                            </span>
+                          </div>
+
+                          <a
+                            href={post.data.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-[0.9rem] font-medium text-slate-100 hover:text-blue-300 transition-colors no-underline min-w-0"
+                          >
+                            {post.data.title}
+                          </a>
+
+                          <div class="flex flex-wrap items-center gap-1.5 shrink-0 sm:justify-end">
+                            {post.data.parts && post.data.parts.length > 0 ? (
+                              post.data.parts.map((part) => (
+                                <a
+                                  href={part.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="rounded border border-white/15 bg-white/5 px-2 py-0.5 tabular-mono text-[0.72rem] text-slate-300 hover:border-blue-400 hover:text-blue-200 transition-colors no-underline whitespace-nowrap"
+                                >
+                                  {part.label} ↗
+                                </a>
+                              ))
+                            ) : (
+                              <a
+                                href={post.data.externalUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="rounded border border-white/15 bg-white/5 px-2 py-0.5 tabular-mono text-[0.72rem] text-slate-300 hover:border-blue-400 hover:text-blue-200 transition-colors no-underline whitespace-nowrap"
+                              >
+                                Read ↗
+                              </a>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consistent Site Footer -->
+      <footer class="mx-auto w-full max-w-[88rem] mt-6 pt-4 border-t border-white/10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-5 tabular-mono text-[0.75rem] text-slate-400">
+          <a href="https://linkedin.limsz.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-300 transition-colors no-underline">LinkedIn ↗</a>
+          <a href="https://limszezhong.medium.com/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-300 transition-colors no-underline">Medium ↗</a>
+          <a href="https://public.tableau.com/app/profile/sze.zhong.lim" target="_blank" rel="noopener noreferrer" class="hover:text-blue-300 transition-colors no-underline">Tableau Public ↗</a>
+        </div>
+        <p class="text-[0.82rem] text-slate-400 m-0">
+          &copy; {currentYear} Lim Sze Zhong. All rights reserved.
+        </p>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Quick View Modal for Featured Builds (kept outside .panels-wrapper) -->
+  <div
+    id="build-quick-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-xs overscroll-contain"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-card"
+      class="relative w-full max-w-2xl max-h-[88svh] overflow-y-auto overscroll-contain rounded-xl border border-border bg-surface p-6 shadow-2xl"
+    >
+      <button
+        type="button"
+        id="modal-close"
+        aria-label="Close preview"
+        class="absolute right-4 top-4 rounded-md border border-border bg-canvas px-2.5 py-1 tabular-mono text-[11px] text-ink-muted hover:border-ink hover:text-ink cursor-pointer"
+      >
+        ✕ Close
+      </button>
+
+      <div class="pr-20">
+        <span id="modal-meta" class="tabular-mono text-[11px] uppercase tracking-wider text-accent"></span>
+        <h3 id="modal-title" class="mt-1 text-h3 font-bold text-ink"></h3>
+      </div>
+
+      <div id="modal-img-wrap" class="mt-4 hidden overflow-hidden rounded-lg border border-border bg-canvas p-2">
+        <img id="modal-img" src="" alt="" class="max-h-64 w-full object-contain rounded" />
+      </div>
+
+      <p id="modal-summary" class="mt-4 text-small text-ink-muted leading-relaxed"></p>
+
+      <div id="modal-stack" class="mt-4 flex flex-wrap gap-1.5"></div>
+
+      <div class="mt-6 flex items-center justify-end gap-3 border-t border-border pt-4">
+        <a
+          id="modal-link"
+          href="#"
+          class="inline-flex items-center rounded-lg border border-accent bg-accent px-4 py-2 tabular-mono text-[12px] font-medium text-white hover:bg-accent-hover transition-colors no-underline"
+        >
+          Open Full Deep Dive →
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ serializedBuilds, experiencePhotos }}>
+  window.__PORTFOLIO_BUILDS__ = serializedBuilds;
+  window.__EXPERIENCE_PHOTOS__ = experiencePhotos;
+</script>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { Draggable } from 'gsap/Draggable';
+
+  gsap.registerPlugin(ScrollTrigger, Draggable);
+
+  // 1. Typewriter Effect on Hero Name + Synchronized KPI Count-Up
+  const twEl = document.querySelector<HTMLElement>('[data-typewriter]');
+  const cursorEl = document.querySelector<HTMLElement>('.typing-cursor');
+  const startDelayMs = 200;
+  const charIntervalMs = 135;
+  const fullText = twEl?.dataset.typewriter || twEl?.textContent || 'Lim Sze Zhong';
+  const typingDurationSec = (Math.max(1, fullText.length - 1) * charIntervalMs) / 1000;
+
+  if (twEl) {
+    twEl.textContent = '';
+    let idx = 0;
+    const typeNext = () => {
+      idx += 1;
+      twEl.textContent = fullText.slice(0, idx);
+      if (idx < fullText.length) {
+        setTimeout(typeNext, charIntervalMs);
+      } else if (cursorEl) {
+        setTimeout(() => {
+          cursorEl.style.opacity = '0';
+          cursorEl.style.animation = 'none';
+        }, 1200);
+      }
+    };
+    setTimeout(typeNext, startDelayMs);
+  }
+
+  // 2. KPI Count-Up (starts with first 'L' and finishes at the final 'g')
+  document.querySelectorAll<HTMLElement>('[data-countup]').forEach((el) => {
+    const targetVal = Number(el.dataset.countup || '0');
+    el.textContent = '0';
+    const obj = { val: 0 };
+    gsap.to(obj, {
+      val: targetVal,
+      delay: startDelayMs / 1000,
+      duration: typingDurationSec,
+      ease: 'power1.out',
+      onUpdate: () => {
+        el.textContent = String(Math.round(obj.val));
+      },
+    });
+  });
+
+  // 3. Experience Multi-Photo Slider (SLA + Surbana Jurong Precast)
+  const expPhotos =
+    (window as unknown as {
+      __EXPERIENCE_PHOTOS__: Array<{ src: string; alt: string; title: string; subtitle: string }>;
+    }).__EXPERIENCE_PHOTOS__ || [];
+
+  const expSlides = document.querySelectorAll<HTMLElement>('[data-exp-slide]');
+  const expDots = document.querySelectorAll<HTMLButtonElement>('[data-exp-dot]');
+  const expTitleEl = document.querySelector<HTMLElement>('[data-exp-title]');
+  const expSubEl = document.querySelector<HTMLElement>('[data-exp-subtitle]');
+  const expSliderBox = document.querySelector<HTMLElement>('[data-exp-slider]');
+  let expIdx = 0;
+  let expTimer: number | undefined;
+
+  const setExpSlide = (next: number) => {
+    if (expSlides.length === 0) return;
+    expIdx = ((next % expSlides.length) + expSlides.length) % expSlides.length;
+    expSlides.forEach((slide, i) => {
+      const active = i === expIdx;
+      slide.classList.toggle('opacity-100', active);
+      slide.classList.toggle('z-10', active);
+      slide.classList.toggle('opacity-0', !active);
+      slide.classList.toggle('z-0', !active);
+      slide.classList.toggle('pointer-events-none', !active);
+    });
+    expDots.forEach((dot, i) => {
+      const active = i === expIdx;
+      dot.classList.toggle('w-5', active);
+      dot.classList.toggle('bg-[#1D4ED8]', active);
+      dot.classList.toggle('w-2', !active);
+      dot.classList.toggle('bg-[#D9D6CE]', !active);
+    });
+    const meta = expPhotos[expIdx];
+    if (meta && expTitleEl && expSubEl) {
+      expTitleEl.textContent = meta.title;
+      expSubEl.textContent = meta.subtitle;
+    }
+  };
+
+  document.querySelector('[data-exp-prev]')?.addEventListener('click', () => setExpSlide(expIdx - 1));
+  document.querySelector('[data-exp-next]')?.addEventListener('click', () => setExpSlide(expIdx + 1));
+  expDots.forEach((dot) => {
+    dot.addEventListener('click', () => setExpSlide(Number(dot.dataset.expDot || '0')));
+  });
+
+  if (expSlides.length > 1) {
+    const startAuto = () => {
+      expTimer = window.setInterval(() => setExpSlide(expIdx + 1), 5000);
+    };
+    const stopAuto = () => {
+      if (expTimer !== undefined) window.clearInterval(expTimer);
+    };
+    startAuto();
+    expSliderBox?.addEventListener('mouseenter', stopAuto);
+    expSliderBox?.addEventListener('mouseleave', startAuto);
+  }
+
+  // 4. Notes & Articles Theme Tabs
+  const writingTabs = document.querySelectorAll<HTMLButtonElement>('[data-writing-tab]');
+  const writingPanels = document.querySelectorAll<HTMLElement>('[data-writing-panel]');
+
+  writingTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetGroup = tab.dataset.writingTab;
+      writingTabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('border-blue-400/50', active);
+        t.classList.toggle('bg-blue-500/20', active);
+        t.classList.toggle('text-blue-200', active);
+        t.classList.toggle('border-white/12', !active);
+        t.classList.toggle('bg-white/5', !active);
+        t.classList.toggle('text-slate-400', !active);
+      });
+
+      writingPanels.forEach((panel) => {
+        const show = panel.dataset.writingPanel === targetGroup;
+        panel.classList.toggle('hidden', !show);
+        panel.classList.toggle('block', show);
+      });
+    });
+  });
+
+  // 5. Quick View Modal (delegated click so duplicated slider cards also open modal)
+  const buildsData =
+    (window as unknown as {
+      __PORTFOLIO_BUILDS__: Array<{
+        slug: string;
+        title: string;
+        tag: string;
+        timeframe: string;
+        orgContext: string;
+        heroStatement: string;
+        stack: string[];
+        coverImage: string;
+        coverAlt: string;
+      }>;
+    }).__PORTFOLIO_BUILDS__ || [];
+
+  const modal = document.getElementById('build-quick-modal');
+  const modalCard = document.getElementById('modal-card');
+  const modalClose = document.getElementById('modal-close');
+  const modalMeta = document.getElementById('modal-meta');
+  const modalTitle = document.getElementById('modal-title');
+  const modalImgWrap = document.getElementById('modal-img-wrap');
+  const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
+  const modalSummary = document.getElementById('modal-summary');
+  const modalStack = document.getElementById('modal-stack');
+  const modalLink = document.getElementById('modal-link') as HTMLAnchorElement | null;
+
+  const isModalOpen = () => Boolean(modal && !modal.classList.contains('hidden'));
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-quick-view]');
+    if (!btn) return;
+    const slug = btn.dataset.quickView;
+    const item = buildsData.find((b) => b.slug === slug);
+    if (
+      !item ||
+      !modal ||
+      !modalMeta ||
+      !modalTitle ||
+      !modalSummary ||
+      !modalStack ||
+      !modalLink ||
+      !modalImgWrap ||
+      !modalImg
+    ) {
+      return;
+    }
+
+    modalMeta.textContent = `${item.tag} · ${item.timeframe} · ${item.orgContext}`;
+    modalTitle.textContent = item.title;
+    modalSummary.textContent = item.heroStatement;
+    modalLink.href = `/builds/${item.slug}`;
+
+    if (item.coverImage) {
+      modalImg.src = item.coverImage;
+      modalImg.alt = item.coverAlt;
+      modalImgWrap.classList.remove('hidden');
+    } else {
+      modalImgWrap.classList.add('hidden');
+    }
+
+    modalStack.innerHTML = '';
+    item.stack.forEach((tech) => {
+      const span = document.createElement('span');
+      span.className =
+        'rounded border border-border bg-canvas px-2 py-0.5 tabular-mono text-[10.5px] text-ink-muted';
+      span.textContent = tech;
+      modalStack.appendChild(span);
+    });
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    if (modalCard) modalCard.scrollTop = 0;
+  });
+
+  modalClose?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // 6. GSAP Infinite Card Slider for Featured Builds
+  const sliderItems = gsap.utils.toArray<HTMLElement>('.builds-card-item');
+  const uniqueCount = Math.max(1, sliderItems.length / 2);
+  const sliderCounterEl = document.querySelector<HTMLElement>('[data-slider-counter]');
+  const sliderDots = document.querySelectorAll<HTMLButtonElement>('[data-slider-dot]');
+
+  if (sliderItems.length > 0) {
+    const spacing = 0.16;
+    const snapTime = gsap.utils.snap(spacing);
+
+    gsap.set(sliderItems, { xPercent: 260, opacity: 0, scale: 0 });
+
+    const animateCard = (element: HTMLElement) => {
+      const tl = gsap.timeline();
+      tl.fromTo(
+        element,
+        { scale: 0.45, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          zIndex: 100,
+          duration: 0.5,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power1.in',
+          immediateRender: false,
+        }
+      ).fromTo(
+        element,
+        { xPercent: 260 },
+        { xPercent: -260, duration: 1, ease: 'none', immediateRender: false },
+        0
+      );
+      return tl;
+    };
+
+    const overlap = Math.ceil(1 / spacing);
+    const totalInstances = sliderItems.length * 2 + overlap;
+    const rawSequence = gsap.timeline({ paused: true });
+
+    for (let i = 0; i < totalInstances; i++) {
+      const item = sliderItems[i % sliderItems.length];
+      rawSequence.add(animateCard(item), i * spacing);
+    }
+
+    const startTime = sliderItems.length * spacing + 0.5;
+    const loopDuration = sliderItems.length * spacing;
+    const endTime = startTime + loopDuration;
+
+    const seamlessLoop = gsap.timeline({ paused: true, repeat: -1 });
+    seamlessLoop.fromTo(
+      rawSequence,
+      { time: startTime },
+      { time: endTime, duration: loopDuration, ease: 'none', immediateRender: false }
+    );
+
+    const wrapTime = gsap.utils.wrap(0, seamlessLoop.duration());
+    const playhead = { offset: 0 };
+
+    const updateSliderUI = (offset: number) => {
+      const activeIdx = Math.round(wrapTime(offset) / spacing) % uniqueCount;
+      if (sliderCounterEl) {
+        sliderCounterEl.textContent = `0${activeIdx + 1} / 0${uniqueCount} · Drag or use arrows`;
+      }
+      sliderDots.forEach((dot, i) => {
+        const active = i === activeIdx;
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-[#1D4ED8]', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-[#D9D6CE]', !active);
+      });
+    };
+
+    const scrub = gsap.to(playhead, {
+      offset: 0,
+      duration: 0.45,
+      ease: 'power3.out',
+      paused: true,
+      onUpdate() {
+        seamlessLoop.time(wrapTime(playhead.offset));
+      },
+    });
+
+    // Center WhatsApp AI Diet Coach (index 0) immediately on load before any user click
+    rawSequence.time(startTime);
+    seamlessLoop.progress(1).progress(0);
+    updateSliderUI(0);
+
+    const goToOffset = (targetOffset: number) => {
+      const snapped = snapTime(targetOffset);
+      scrub.vars.offset = snapped;
+      scrub.invalidate().restart();
+      updateSliderUI(snapped);
+    };
+
+    document.querySelector('[data-slider-next]')?.addEventListener('click', () => {
+      goToOffset(scrub.vars.offset + spacing);
+    });
+    document.querySelector('[data-slider-prev]')?.addEventListener('click', () => {
+      goToOffset(scrub.vars.offset - spacing);
+    });
+    sliderDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const targetIdx = Number(dot.dataset.sliderDot || '0');
+        const currentLoopPos = wrapTime(scrub.vars.offset);
+        const currentBase = scrub.vars.offset - currentLoopPos;
+        let delta = targetIdx * spacing - currentLoopPos;
+        if (delta > loopDuration / 2) delta -= loopDuration;
+        if (delta < -loopDuration / 2) delta += loopDuration;
+        goToOffset(currentBase + currentLoopPos + delta);
+      });
+    });
+
+    const galleryEl = document.querySelector<HTMLElement>('.builds-gallery');
+    Draggable.create('.builds-drag-proxy', {
+      type: 'x',
+      trigger: '.builds-gallery',
+      dragClickables: false,
+      onPress() {
+        this.startOffset = scrub.vars.offset;
+        galleryEl?.classList.add('is-dragging');
+        window.getSelection()?.removeAllRanges();
+      },
+      onDrag() {
+        const next = this.startOffset + (this.startX - this.x) * 0.0014;
+        scrub.vars.offset = next;
+        scrub.invalidate().restart();
+        updateSliderUI(next);
+      },
+      onDragEnd() {
+        galleryEl?.classList.remove('is-dragging');
+        goToOffset(scrub.vars.offset);
+      },
+      onRelease() {
+        galleryEl?.classList.remove('is-dragging');
+      },
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (isModalOpen()) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      const counterText = document.getElementById('scene-counter')?.textContent || '';
+      if (!counterText.startsWith('04')) return;
+      if (e.key === 'ArrowRight') {
+        goToOffset(scrub.vars.offset + spacing);
+      } else if (e.key === 'ArrowLeft') {
+        goToOffset(scrub.vars.offset - spacing);
+      }
+    });
+  } else {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+
+  // 7. Adaptive Header State & Panel Navigation
+  const headerEl = document.querySelector<HTMLElement>('[data-immersive-header]');
+  const counterEl = document.getElementById('scene-counter');
+  const navPills = document.querySelectorAll<HTMLButtonElement>('[data-nav-pill]');
+  const panelThemes: Array<'dark' | 'light'> = ['dark', 'light', 'dark', 'light', 'dark'];
+  const totalPanels = 5;
+
+  const setActivePanelUI = (index: number) => {
+    const clamped = ((index % totalPanels) + totalPanels) % totalPanels;
+    if (counterEl) {
+      counterEl.textContent = `0${clamped + 1} / 0${totalPanels}`;
+    }
+    if (headerEl) {
+      headerEl.dataset.navTheme = panelThemes[clamped];
+    }
+    navPills.forEach((pill) => {
+      const isCurrent = Number(pill.dataset.navPill) === clamped;
+      pill.classList.toggle('nav-pill-active', isCurrent);
+      pill.classList.toggle('nav-pill-idle', !isCurrent);
+    });
+  };
+
+  // 8. GSAP Layered Pinning (Finish-Scroll-Before-Transition on >= 768px)
+  const basePanels = gsap.utils.toArray<HTMLElement>('.panels-wrapper > .panel');
+  let panelScrollTriggers: ScrollTrigger[] = [];
+
+  const getPanelScrollTop = (idx: number) => {
+    if (idx <= 0) return 0;
+    const st = panelScrollTriggers[idx - 1];
+    if (st) {
+      // Scroll just past the previous panel's pin end so the target panel sits cleanly at the top
+      return st.end;
+    }
+    return basePanels[idx]?.offsetTop ?? 0;
+  };
+
+  const jumpToPanel = (idx: number) => {
+    const targetIdx = Math.max(0, Math.min(totalPanels - 1, idx));
+    if (panelScrollTriggers.length > 0) {
+      const targetY = getPanelScrollTop(targetIdx);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      setActivePanelUI(targetIdx);
+    } else {
+      basePanels[targetIdx]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-jump-panel]');
+    if (!btn) return;
+    const idx = Number(btn.dataset.jumpPanel ?? '0');
+    jumpToPanel(idx);
+  });
+
+  const mm = gsap.matchMedia();
+
+  // Desktop & Tablet (>= 768px): Layered Pinning; taller sections finish scrolling before pinning at bottom
+  mm.add('(min-width: 768px)', () => {
+    if (basePanels.length === 0) return;
+
+    const triggers: ScrollTrigger[] = [];
+    panelScrollTriggers = [];
+
+    basePanels.forEach((panel, idx) => {
+      panel.style.zIndex = String(idx + 1);
+      if (idx < basePanels.length - 1) {
+        const st = ScrollTrigger.create({
+          trigger: panel,
+          start: () => (panel.offsetHeight <= window.innerHeight ? 'top top' : 'bottom bottom'),
+          pin: true,
+          pinSpacing: false,
+          invalidateOnRefresh: true,
+        });
+        panelScrollTriggers.push(st);
+        triggers.push(st);
+      }
+    });
+
+    // Only snap when every panel fits inside the viewport height; otherwise let user scroll freely through tall sections
+    const allFitViewport = () => basePanels.every((p) => p.offsetHeight <= window.innerHeight + 2);
+    if (allFitViewport()) {
+      triggers.push(
+        ScrollTrigger.create({
+          snap: {
+            snapTo: 1 / (basePanels.length - 1),
+            duration: { min: 0.2, max: 0.45 },
+            ease: 'power2.out',
+          },
+        })
+      );
+    }
+
+    const updateActiveFromScroll = () => {
+      const y = window.scrollY;
+      let activeIdx = 0;
+      for (let i = 0; i < panelScrollTriggers.length; i++) {
+        if (y >= panelScrollTriggers[i].start + window.innerHeight * 0.45) {
+          activeIdx = i + 1;
+        }
+      }
+      setActivePanelUI(Math.min(totalPanels - 1, activeIdx));
+    };
+    window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+
+    const hashMap: Record<string, number> = {
+      '#intro': 0,
+      '#experience': 1,
+      '#education': 2,
+      '#builds': 3,
+      '#work': 3,
+      '#writing': 4,
+    };
+    const initialIdx = hashMap[window.location.hash] ?? 0;
+    if (initialIdx > 0) {
+      window.scrollTo(0, getPanelScrollTop(initialIdx));
+    }
+    setActivePanelUI(initialIdx);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveFromScroll);
+      triggers.forEach((t) => t.kill());
+      panelScrollTriggers = [];
+      basePanels.forEach((p) => {
+        p.style.zIndex = '';
+      });
+    };
+  });
+
+  // Mobile (< 768px): normal vertical flow with active header tracking
+  mm.add('(max-width: 767px)', () => {
+    const triggers = basePanels.map((sec, idx) =>
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 50%',
+        end: 'bottom 50%',
+        onEnter: () => setActivePanelUI(idx),
+        onEnterBack: () => setActivePanelUI(idx),
+      })
+    );
+    return () => {
+      triggers.forEach((t) => t.kill());
+    };
+  });
+</script>

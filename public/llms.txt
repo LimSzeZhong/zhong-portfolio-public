@@ -1,0 +1,24 @@
+# Lim Sze Zhong — Applied AI & Transformation Lead
+
+> Canonical URL: https://limsz.com
+> Location: Singapore
+> Focus: Bridging messy real-world operations and governed operational AI—delivering end-to-end AI systems, enterprise platform clearances, and ground-up organizational adoption.
+
+## Core Pages
+- [Home](https://limsz.com/): Overview of trajectory, experience, education, featured builds, and technical writing.
+- [About](https://limsz.com/about): Career pivot from civil engineering (SGD $980M+ delivery) to banking data science (DBS) and public-sector Applied AI (Singapore Land Authority), operating principles, and mentorship.
+- [Experience](https://limsz.com/experience): Detailed role timeline across Singapore Land Authority, DBS Bank, Surbana Jurong, Wee Hur Construction, and Rich Construction (China Construction).
+- [Education & Certifications](https://limsz.com/education): NUS MTech EBAC (CEO's Honour List), DigiPen (99.24%), Singapore Polytechnic (CGPA 4.0), Curtin BEng (Hons), plus AI governance, AWS, and Dataiku certifications.
+
+## Featured Builds
+- [WhatsApp AI Diet Coach & Multimodal Nutrition Engine](https://limsz.com/builds/whatsapp-diet-coach): Multimodal WhatsApp nutrition coach fusing 2,482 HPB food benchmarks, live web grounding, standing memory, and anti-ban delivery.
+- [Enterprise Document Intelligence Platform for Construction Operations](https://limsz.com/builds/construction-ai-knowledge-platform): Multimodal RAG across complex engineering drawings, technical specifications, and subcontracts with citation provenance.
+- [Scalable Big Data Hybrid Stock Recommender](https://limsz.com/builds/big-data-stock-recommender): Automated Medallion Lakehouse ingestion, MLflow champion-challenger training, and PostgreSQL serving under 24 GB RAM.
+- [Geospatial Text2SQL & Spatial Analytics Agent](https://limsz.com/builds/geospatial-text2sql-agent): Pre-MCP supervisor agent translating natural language into governed SQL, deterministic CRS spatial operations, and HITL Folium maps.
+- [Personal Care Pricing & Mix Optimization](https://limsz.com/builds/personal-care-pricing-mix): Predictive and prescriptive pricing/mix modeling across consumer personal care categories.
+- [Early Dengue Prediction & Geospatial Risk Forecasting](https://limsz.com/builds/dengue-geospatial-prediction): 14-day, 150m-radius dengue cluster prediction combining spatial engineering and LDA news signals.
+
+## Profiles & Technical Writing
+- LinkedIn: https://linkedin.limsz.com
+- Medium (14+ technical articles on PySpark, LIME, MLOps, and geospatial APIs): https://limszezhong.medium.com/
+- Tableau Public: https://public.tableau.com/app/profile/sze.zhong.lim

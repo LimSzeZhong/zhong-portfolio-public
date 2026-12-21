@@ -1,0 +1,327 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SvgPipeline from '@/components/SvgPipeline.astro';
+import GeospatialHitlDemo from '@/components/GeospatialHitlDemo.astro';
+import DietCoachDemo from '@/components/DietCoachDemo.astro';
+import TripleBarrierDemo from '@/components/TripleBarrierDemo.astro';
+import { getOrderedPublishedBuilds } from '@/lib/builds';
+
+export async function getStaticPaths() {
+  const orderedPublished = await getOrderedPublishedBuilds();
+  const entries = import.meta.env.DEV
+    ? await getCollection('work')
+    : orderedPublished;
+
+  return entries.map((entry) => {
+    const idx = orderedPublished.findIndex((p) => p.slug === entry.slug);
+    const total = orderedPublished.length;
+    const prevBuild =
+      idx >= 0 && total > 1
+        ? orderedPublished[(idx - 1 + total) % total]
+        : null;
+    const nextBuild =
+      idx >= 0 && total > 1
+        ? orderedPublished[(idx + 1) % total]
+        : null;
+
+    return {
+      params: { slug: entry.slug },
+      props: {
+        entry,
+        prevBuild: prevBuild
+          ? { slug: prevBuild.slug, title: prevBuild.data.title }
+          : null,
+        nextBuild: nextBuild
+          ? { slug: nextBuild.slug, title: nextBuild.data.title }
+          : null,
+      },
+    };
+  });
+}
+
+const { entry, prevBuild, nextBuild } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+
+<BaseLayout
+  title={`${data.title} — Lim Sze Zhong`}
+  description={data.outcomeOneLiner}
+  surface="white"
+  ogImage={data.coverImage ?? '/images/og-cover.jpg'}
+>
+  <article class="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+    <!-- Back Link & Topic/Year Header -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+      <a
+        href="/#builds"
+        class="tabular-mono text-mono uppercase text-ink-muted hover:text-accent transition-colors no-underline"
+      >
+        ← Back to Featured Builds
+      </a>
+      <span class="tabular-mono text-mono uppercase text-accent">
+        {data.timeframe}
+      </span>
+    </div>
+
+    {data.status === 'draft' && (
+      <div class="mb-6 rounded border border-accent bg-accent-soft px-4 py-3 tabular-mono text-small text-accent">
+        DRAFT PLACEHOLDER — Excluded from production builds until status is set to "published".
+      </div>
+    )}
+
+    <!-- Case Study Header (Clean 4-Element Structure) -->
+    <header class="mb-10">
+      <h1 class="text-h1 font-bold text-ink">{data.title}</h1>
+      <p class="mt-4 text-body text-ink-muted sm:text-[1.125rem]">
+        {data.heroStatement ?? data.outcomeOneLiner}
+      </p>
+
+      <!-- Consistent Tech Stack Row -->
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <span class="tabular-mono text-[11px] uppercase tracking-wider text-ink-muted mr-1">Stack:</span>
+        {data.stack.map((tech) => (
+          <span class="rounded border border-border bg-canvas px-2.5 py-0.5 tabular-mono text-[11px] text-ink-muted">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <!-- Beat 1: Objective & Impact (Consistent Flat Editorial Layout) -->
+    <section class="border-t border-border pt-10">
+      <span class="tabular-mono text-mono uppercase text-accent">01 // Objective &amp; Impact</span>
+      <h2 class="mt-1 text-h3 font-semibold text-ink">Why This Mattered</h2>
+      <p class="mt-3 text-body text-ink-muted">{data.objectiveAndImpact}</p>
+      {data.liveUrl && (
+        <div class="mt-4">
+          <a
+            href={data.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded border border-accent bg-accent/5 px-3.5 py-2 tabular-mono text-[12px] font-medium text-accent transition-colors hover:bg-accent hover:text-white no-underline"
+          >
+            {data.liveLabel ?? data.liveUrl} ↗
+          </a>
+        </div>
+      )}
+    </section>
+
+    <!-- Beat 2: Solutioning Process -->
+    <section class="mt-10 border-t border-border pt-10">
+      <span class="tabular-mono text-mono uppercase text-accent">02 // Solutioning Process</span>
+      <h2 class="mt-1 text-h3 font-semibold text-ink">How We Approached It</h2>
+
+      <div class={`mt-5 grid gap-4 ${data.solutioningSteps.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
+        {data.solutioningSteps.map((step, index) => (
+          <div class="rounded border border-border bg-canvas p-5">
+            <div class="tabular-mono text-mono uppercase text-accent">
+              0{index + 1} · {step.phase}
+            </div>
+            <p class="mt-2 text-small text-ink-muted m-0 break-words">{step.summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Beat 3: Architecture & Visual Artifacts -->
+    <section class="mt-10 border-t border-border pt-10">
+      <span class="tabular-mono text-mono uppercase text-accent">03 // Architecture &amp; Artifacts</span>
+      <h2 class="mt-1 text-h3 font-semibold text-ink">System Build &amp; Proof</h2>
+
+      {data.systemBuildIntro && (
+        <p class="mt-3 text-body text-ink-muted">{data.systemBuildIntro}</p>
+      )}
+
+      {data.systemBuildBullets && data.systemBuildBullets.length > 0 && (
+        <ul class="mt-4 space-y-2 text-small text-ink-muted">
+          {data.systemBuildBullets.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>
+                <strong class="font-semibold text-ink">{item.label}:</strong> {item.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {data.hasSvgPipeline && <SvgPipeline slug={entry.slug} />}
+
+      {data.gallery && data.gallery.length > 0 && (
+        <div class="my-6 space-y-6">
+          <figure class="flex flex-col">
+            <div class="w-full overflow-hidden rounded border border-border bg-canvas p-2">
+              <img
+                src={data.gallery[0].src}
+                alt={data.gallery[0].caption}
+                class="w-full h-auto rounded"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mt-2.5 tabular-mono text-[11px] text-ink-muted leading-relaxed">
+              {data.gallery[0].caption}
+            </figcaption>
+          </figure>
+
+          {data.gallery.length > 1 && (() => {
+            const secondary = data.gallery.slice(1);
+            const hasOrphan = secondary.length % 2 === 1;
+            return (
+              <div class="grid gap-6 md:grid-cols-2">
+                {secondary.map((item, idx) => {
+                  const isFull = Boolean(item.fullWidth) || (hasOrphan && idx === secondary.length - 1);
+                  return (
+                    <figure class:list={['flex flex-col', isFull && 'md:col-span-2']}>
+                      <div
+                        class={
+                          isFull
+                            ? 'w-full overflow-hidden rounded border border-border bg-canvas p-2'
+                            : 'aspect-[16/10] w-full overflow-hidden rounded border border-border bg-canvas p-2 flex items-center justify-center'
+                        }
+                      >
+                        <img
+                          src={item.src}
+                          alt={item.caption}
+                          class={isFull ? 'w-full h-auto rounded' : 'max-h-full max-w-full object-contain'}
+                          loading="lazy"
+                        />
+                      </div>
+                      <figcaption class="mt-2.5 tabular-mono text-[11px] text-ink-muted leading-relaxed">
+                        {item.caption}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+      {data.hasBeforeAfterDemo && entry.slug === 'geospatial-text2sql-agent' && (
+        <GeospatialHitlDemo />
+      )}
+
+      {entry.slug === 'whatsapp-diet-coach' && <DietCoachDemo />}
+      {entry.slug === 'big-data-stock-recommender' && <TripleBarrierDemo />}
+
+      <div class="mt-4 text-small text-ink-muted">
+        <Content />
+      </div>
+    </section>
+
+    <!-- Beat 4: Key Design Considerations (Structured Options + Chosen Direction + Optional Visual) -->
+    <section class="mt-10 border-t border-border pt-10" aria-label="Key Design Considerations">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <span class="tabular-mono text-mono uppercase text-accent">04 // Key Design Considerations</span>
+          <h2 class="mt-1 text-h3 font-semibold text-ink">Architectural Trade-Offs</h2>
+        </div>
+        <span class="tabular-mono text-[11px] text-ink-muted">
+          Click to inspect options weighed — full walk-throughs available in conversation
+        </span>
+      </div>
+
+      <div class="mt-5 divide-y divide-border rounded border border-border bg-canvas">
+        {data.deepDives.map((item) => (
+          <details class="group">
+            <summary class="cursor-pointer list-none px-5 py-4 tabular-mono text-small font-medium text-ink flex items-center justify-between hover:text-accent">
+              <span><span class="text-accent mr-2">[+]</span>{item.title}</span>
+              <span class="text-mono text-ink-muted group-open:hidden">Expand</span>
+              <span class="text-mono text-ink-muted hidden group-open:inline">Collapse</span>
+            </summary>
+            <div class="border-t border-border bg-surface px-5 py-5 space-y-4">
+              <div class="grid gap-4 md:grid-cols-2">
+                <div>
+                  <div class="tabular-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1.5">
+                    Options &amp; Constraints Considered
+                  </div>
+                  <p class="text-small text-ink-muted m-0">{item.optionsConsidered}</p>
+                </div>
+                <div>
+                  <div class="tabular-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
+                    Selected Direction
+                  </div>
+                  <p class="text-small text-ink m-0">{item.approachChosen}</p>
+                </div>
+              </div>
+
+              {item.image && (
+                <figure class="pt-2">
+                  <div class="w-full overflow-hidden rounded border border-border bg-canvas p-2">
+                    <img
+                      src={item.image.src}
+                      alt={item.image.caption}
+                      class="w-full h-auto rounded"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="mt-2 tabular-mono text-[11px] text-ink-muted">
+                    {item.image.caption}
+                  </figcaption>
+                </figure>
+              )}
+
+              {item.footnote && (
+                <p class="pt-3 border-t border-border/60 text-small text-ink-muted m-0">
+                  {item.footnote}
+                </p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Beat 5: Potential Extensions -->
+    <section class="mt-10 border-t border-border pt-10">
+      <span class="tabular-mono text-mono uppercase text-accent">05 // Potential Extensions</span>
+      <h2 class="mt-1 text-h3 font-semibold text-ink">If Scaled Further in Production</h2>
+      <ul class="mt-4 space-y-2 text-small text-ink-muted list-disc pl-5 mb-0">
+        {data.futureImprovements.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Previous / Next Build Navigation (auto-synced with front-page slider order) -->
+    {(prevBuild || nextBuild) && (
+      <nav
+        aria-label="Build Navigation"
+        class="mt-12 border-t border-border pt-8 grid gap-4 sm:grid-cols-2"
+      >
+        {prevBuild ? (
+          <a
+            href={`/builds/${prevBuild.slug}`}
+            class="group flex flex-col justify-between rounded-lg border border-border bg-canvas p-4 hover:border-accent transition-colors no-underline"
+          >
+            <span class="tabular-mono text-[11px] uppercase tracking-wider text-ink-muted group-hover:text-accent transition-colors">
+              ← Previous Build
+            </span>
+            <span class="mt-1.5 text-small font-semibold text-ink group-hover:text-accent transition-colors">
+              {prevBuild.title}
+            </span>
+          </a>
+        ) : (
+          <div></div>
+        )}
+
+        {nextBuild && (
+          <a
+            href={`/builds/${nextBuild.slug}`}
+            class="group flex flex-col justify-between rounded-lg border border-border bg-canvas p-4 sm:text-right hover:border-accent transition-colors no-underline"
+          >
+            <span class="tabular-mono text-[11px] uppercase tracking-wider text-ink-muted group-hover:text-accent transition-colors">
+              Next Build →
+            </span>
+            <span class="mt-1.5 text-small font-semibold text-ink group-hover:text-accent transition-colors">
+              {nextBuild.title}
+            </span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="360" x2="1200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="600" y1="0" x2="600" y2="460" />
+    <line x1="900" y1="0" x2="900" y2="460" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">NUTRITION ENGINE // 3-STAGE MULTIMODAL DECOMPOSITION &amp; MULTI-SOURCE FUSION</text>
+
+  <!-- Column 1: Unstructured Inputs + 0ms Fast-Path -->
+  <rect x="36" y="56" width="256" height="368" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">INPUTS &amp; FAST-PATH</text>
+
+  <rect x="52" y="96" width="224" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="66" y="118" font-size="12" font-weight="700" fill="#111315">1. Text Only</text>
+  <text x="66" y="136" font-size="10.5" fill="#475569">Unstructured text → Text Parser</text>
+
+  <rect x="52" y="166" width="224" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="66" y="188" font-size="12" font-weight="700" fill="#111315">2. Image Only</text>
+  <text x="66" y="206" font-size="10.5" fill="#475569">Pixels as ground truth → Vision</text>
+
+  <rect x="52" y="236" width="224" height="58" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="66" y="258" font-size="12" font-weight="700" fill="#1E3A8A">3. Image + Text (1:1)</text>
+  <text x="66" y="276" font-size="10.5" fill="#334155">Photo + scale gram / yolk notes</text>
+
+  <rect x="52" y="312" width="224" height="94" rx="5" fill="#F0FDF4" stroke="#16A34A" />
+  <text x="66" y="334" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#15803D">0ms REGEX FAST-PATH</text>
+  <text x="66" y="352" font-size="10.5" fill="#166534">If user supplies "450 kcal, 30g P":</text>
+  <text x="66" y="368" font-size="10.5" fill="#166534">skips LLM inference completely</text>
+  <text x="66" y="388" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#15803D">Logs instant 0ms LLMTrace</text>
+
+  <line x1="292" y1="210" x2="332" y2="210" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Column 2: Stage 1 Decomposition -->
+  <rect x="338" y="56" width="260" height="368" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.3" />
+  <text x="354" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">STAGE 1 // DECOMPOSITION</text>
+
+  <rect x="354" y="96" width="228" height="218" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="370" y="118" font-size="12" font-weight="700" fill="#111315">FoodComponent Schema</text>
+  <text x="370" y="138" font-size="10.5" fill="#475569">Breaks meal into food1 + ... + foodN:</text>
+  <text x="370" y="162" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• food_name &amp; food_form</text>
+  <text x="370" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• quantity_value / unit (g)</text>
+  <text x="370" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• cooking_method enum</text>
+  <text x="370" y="222" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• sauces_and_condiments</text>
+  <text x="370" y="242" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">• oiliness_level</text>
+  <text x="370" y="268" font-size="10" fill="#64748B">Injects ACTIVE standing habits</text>
+  <text x="370" y="284" font-size="10" fill="#64748B">(e.g. steamed egg whites only)</text>
+
+  <rect x="354" y="328" width="228" height="78" rx="5" fill="#EFF6FF" stroke="#93C5FD" />
+  <text x="370" y="350" font-size="11.5" font-weight="700" fill="#1E3A8A">4-Layer Schema Guard</text>
+  <text x="370" y="368" font-size="10.5" fill="#334155">Pydantic cross-field validator +</text>
+  <text x="370" y="384" font-size="10.5" fill="#334155">automated LLM recall on mismatch</text>
+
+  <line x1="598" y1="210" x2="638" y2="210" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Column 3: Stage 2 Parallel Retrieval -->
+  <rect x="644" y="56" width="272" height="368" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.3" />
+  <text x="660" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">STAGE 2 // PARALLEL GROUNDING</text>
+
+  <rect x="660" y="96" width="240" height="162" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="676" y="118" font-size="12" font-weight="700" fill="#1E3A8A">Local HPB SG FoodID (2,482)</text>
+  <text x="676" y="138" font-size="10.5" fill="#334155">Harvested via HPB public BFF APIs</text>
+  <text x="676" y="158" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#111315">0.35 pg_trgm + 0.65 Cosine</text>
+  <text x="676" y="178" font-size="10.5" fill="#334155">• 768-dim float32 matrix (.npz)</text>
+  <text x="676" y="196" font-size="10.5" fill="#334155">• Sub-7ms NumPy dot-product</text>
+  <text x="676" y="214" font-size="10.5" fill="#334155">• Pure SQL pg_trgm fallback</text>
+  <text x="676" y="238" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">Per-item lookup (food_name + form)</text>
+
+  <rect x="660" y="274" width="240" height="132" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="676" y="296" font-size="12" font-weight="700" fill="#111315">Live Web Grounding</text>
+  <text x="676" y="316" font-size="10.5" fill="#475569">Gemini Search Grounding or</text>
+  <text x="676" y="332" font-size="10.5" fill="#475569">Tavily API fallback</text>
+  <text x="676" y="356" font-size="10.5" fill="#475569">Covers packaged snacks, chains,</text>
+  <text x="676" y="372" font-size="10.5" fill="#475569">&amp; novel non-HPB dishes</text>
+  <text x="676" y="392" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">Hot-swappable LLMProviderPort</text>
+
+  <line x1="916" y1="210" x2="956" y2="210" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Column 4: Stage 3 Clinical Evaluator -->
+  <rect x="962" y="56" width="202" height="368" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.3" />
+  <text x="978" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">STAGE 3 // SYNTHESIS</text>
+
+  <rect x="978" y="96" width="170" height="148" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="992" y="118" font-size="12" font-weight="700" fill="#111315">Clinical Evaluator</text>
+  <text x="992" y="140" font-size="10.5" fill="#475569">Fuses HPB densities,</text>
+  <text x="992" y="156" font-size="10.5" fill="#475569">web context, visual</text>
+  <text x="992" y="172" font-size="10.5" fill="#475569">oiliness &amp; gram weights</text>
+  <text x="992" y="198" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">Outputs kcal, P, C, F,</text>
+  <text x="992" y="214" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">weight_g &amp; rationale</text>
+
+  <rect x="978" y="260" width="170" height="146" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="992" y="282" font-size="11.5" font-weight="700" fill="#1E3A8A">Weight-Scaled</text>
+  <text x="992" y="298" font-size="11.5" font-weight="700" fill="#1E3A8A">Fallback</text>
+  <text x="992" y="320" font-size="10.5" fill="#334155">If Stage 3 fails, scales</text>
+  <text x="992" y="336" font-size="10.5" fill="#334155">HPB baseline by:</text>
+  <text x="992" y="356" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#111315">qty_g / serving_g</text>
+  <text x="992" y="382" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">→ Versioned meals DB</text>
+</svg>

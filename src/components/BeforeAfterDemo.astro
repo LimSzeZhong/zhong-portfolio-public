@@ -1,0 +1,103 @@
+---
+interface Props {
+  title?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  beforeText: string;
+  afterJson: string;
+}
+
+const {
+  title = 'Interactive Before / After: Unstructured Input → Governed Schema',
+  beforeLabel = 'Before (Unstructured Input)',
+  afterLabel = 'After (Validated JSON Output)',
+  beforeText,
+  afterJson,
+} = Astro.props;
+
+const demoId = `ba-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="my-8 rounded border border-border bg-surface p-5 sm:p-6" data-before-after={demoId}>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+    <span class="tabular-mono text-mono uppercase text-ink-muted">{title}</span>
+    <div class="inline-flex rounded border border-border bg-canvas p-0.5" role="tablist" aria-label="Before and After View">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-tab="split"
+        class="rounded px-3 py-1 tabular-mono text-[11px] font-medium bg-ink text-white transition-colors"
+      >
+        Split View
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-tab="before"
+        class="rounded px-3 py-1 tabular-mono text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
+      >
+        Before
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-tab="after"
+        class="rounded px-3 py-1 tabular-mono text-[11px] font-medium text-ink-muted hover:text-ink transition-colors"
+      >
+        After
+      </button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2" data-panel-grid>
+    <div data-panel="before" class="rounded border border-border bg-canvas p-4">
+      <div class="mb-2 tabular-mono text-[11px] uppercase text-ink-muted">{beforeLabel}</div>
+      <pre class="m-0 whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink-muted">{beforeText}</pre>
+    </div>
+
+    <div data-panel="after" class="rounded border border-accent/40 bg-canvas p-4">
+      <div class="mb-2 tabular-mono text-[11px] uppercase text-accent">{afterLabel}</div>
+      <pre class="m-0 whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink">{afterJson}</pre>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-before-after]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const grid = root.querySelector<HTMLElement>('[data-panel-grid]');
+    const beforePanel = root.querySelector<HTMLElement>('[data-panel="before"]');
+    const afterPanel = root.querySelector<HTMLElement>('[data-panel="after"]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.tab;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-ink-muted', !active);
+        });
+
+        if (!grid || !beforePanel || !afterPanel) return;
+        if (mode === 'split') {
+          grid.classList.add('md:grid-cols-2');
+          beforePanel.classList.remove('hidden');
+          afterPanel.classList.remove('hidden');
+        } else if (mode === 'before') {
+          grid.classList.remove('md:grid-cols-2');
+          beforePanel.classList.remove('hidden');
+          afterPanel.classList.add('hidden');
+        } else {
+          grid.classList.remove('md:grid-cols-2');
+          beforePanel.classList.add('hidden');
+          afterPanel.classList.remove('hidden');
+        }
+      });
+    });
+  });
+</script>

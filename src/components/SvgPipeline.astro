@@ -1,0 +1,124 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+
+interface PipelineSpec {
+  caption: string;
+  nodes: Array<{ title: string; subtitle: string }>;
+}
+
+const pipelines: Record<string, PipelineSpec> = {
+  'geospatial-text2sql-agent': {
+    caption: 'Pre-MCP Text2SQL & Deterministic Spatial Tool-Calling Pipeline',
+    nodes: [
+      { title: 'SUPERVISOR', subtitle: 'Intent Router' },
+      { title: 'TOOL CALLER', subtitle: 'Text2SQL + Handle' },
+      { title: 'GEOPANDAS', subtitle: 'Metric CRS Tools' },
+      { title: 'HITL MAP', subtitle: 'Folium Verify' },
+    ],
+  },
+  'construction-ai-knowledge-platform': {
+    caption: 'Multimodal Construction RAG with Hybrid Search & Citation Provenance',
+    nodes: [
+      { title: 'MULTIMODAL', subtitle: 'SOPs + Drawings' },
+      { title: 'HYBRID INDEX', subtitle: 'Dense + BM25' },
+      { title: 'RERANKER', subtitle: 'Domain Codes' },
+      { title: 'PROVENANCE', subtitle: 'Cited Answer' },
+    ],
+  },
+  'big-data-stock-recommender': {
+    caption: 'Medallion Lakehouse & MLflow Champion-Challenger Pipeline (24 GB RAM)',
+    nodes: [
+      { title: 'BRONZE', subtitle: 'Market + EDGAR' },
+      { title: 'SILVER', subtitle: 'Airflow + Spark' },
+      { title: 'GOLD + MLFLOW', subtitle: 'Triple-Barrier' },
+      { title: 'POSTGRESQL', subtitle: 'Analyst UI' },
+    ],
+  },
+};
+
+const spec = pipelines[slug] ?? pipelines['geospatial-text2sql-agent'];
+---
+
+<figure class="my-8 rounded border border-border bg-surface p-5 sm:p-6">
+  <figcaption class="mb-4 tabular-mono text-mono uppercase text-ink-muted">
+    {spec.caption}
+  </figcaption>
+
+  <div class="overflow-x-auto">
+    <svg
+      data-gsap-pipeline
+      viewBox="0 0 760 96"
+      class="w-full min-w-[600px] h-auto"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label={spec.caption}
+    >
+      {spec.nodes.map((node, i) => {
+        const x = 4 + i * 200;
+        const isHighlight = i === 1 || i === 2;
+        return (
+          <g data-pipeline-node>
+            <rect
+              x={x}
+              y="18"
+              width="152"
+              height="60"
+              rx="4"
+              fill="var(--color-canvas)"
+              stroke={isHighlight ? 'var(--color-accent)' : 'var(--color-border)'}
+              stroke-width="1.5"
+            />
+            <text
+              x={x + 76}
+              y="44"
+              text-anchor="middle"
+              fill="var(--color-ink)"
+              font-family="var(--font-mono)"
+              font-size="11"
+              font-weight="600"
+            >
+              {node.title}
+            </text>
+            <text
+              x={x + 76}
+              y="62"
+              text-anchor="middle"
+              fill={isHighlight ? 'var(--color-accent)' : 'var(--color-ink-muted)'}
+              font-family="var(--font-mono)"
+              font-size="10"
+            >
+              {node.subtitle}
+            </text>
+
+            {i < spec.nodes.length - 1 && (
+              <g>
+                <line
+                  data-draw-path
+                  x1={x + 152}
+                  y1="48"
+                  x2={x + 194}
+                  y2="48"
+                  stroke="var(--color-accent)"
+                  stroke-width="2"
+                />
+                <polygon
+                  points={`${x + 192},43 ${x + 200},48 ${x + 192},53`}
+                  fill="var(--color-accent)"
+                />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+</figure>
+
+<script>
+  import '@/scripts/motion';
+</script>

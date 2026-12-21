@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="760" fill="#F4F3EF" />
+
+  <!-- Subtle Blueprint Grid -->
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="80" x2="1200" y2="80" />
+    <line x1="0" y1="160" x2="1200" y2="160" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="0" y1="320" x2="1200" y2="320" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="480" x2="1200" y2="480" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="0" y1="640" x2="1200" y2="640" />
+    <line x1="200" y1="0" x2="200" y2="760" />
+    <line x1="400" y1="0" x2="400" y2="760" />
+    <line x1="600" y1="0" x2="600" y2="760" />
+    <line x1="800" y1="0" x2="800" y2="760" />
+    <line x1="1000" y1="0" x2="1000" y2="760" />
+  </g>
+
+  <!-- Header Strip -->
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">SYSTEM ARCHITECTURE // MULTI-AGENT RAG &amp; DOCUMENT INTELLIGENCE</text>
+  <text x="1164" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748B">ZERO-TRUST INGRESS · PRIVATE MINIO · NEON PGVECTOR</text>
+
+  <!-- ZONE 1: TOP INGRESS -->
+  <rect x="36" y="52" width="1128" height="86" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="72" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">01 // PUBLIC INTERNET &amp; ZERO-TRUST INGRESS</text>
+
+  <!-- Engineers Box -->
+  <rect x="56" y="84" width="300" height="42" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  <text x="206" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#111315">Desktop &amp; Mobile Site Engineers</text>
+  <text x="206" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#64748B">Dual-Pane Split View · Responsive Touch</text>
+
+  <!-- Arrow: HTTPS :443 -->
+  <line x1="356" y1="105" x2="438" y2="105" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <text x="397" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">HTTPS :443</text>
+
+  <!-- Cloudflare Tunnel Box -->
+  <rect x="444" y="84" width="360" height="42" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" />
+  <text x="624" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1E3A8A">Cloudflare Zero Trust Tunnel (cloudflared)</text>
+  <text x="624" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Encrypted Tunnel · Zero Open Host Ports</text>
+
+  <!-- Arrow: Reverse Proxy :8000 -->
+  <line x1="804" y1="105" x2="884" y2="105" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <text x="844" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">HTTP :8000</text>
+
+  <!-- FastAPI Entry Box -->
+  <rect x="890" y="84" width="254" height="42" rx="4" fill="#F8FAFC" stroke="#111315" stroke-width="1.2" />
+  <text x="1017" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#111315">FastAPI Gateway &amp; SSE Stream</text>
+  <text x="1017" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">HTMX + Jinja2 · /api/chat/stream</text>
+
+  <!-- Vertical flow from FastAPI Entry down into bot-app container -->
+  <line x1="1017" y1="126" x2="1017" y2="162" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- ZONE 2: CENTER-RIGHT CORE (bot-app Container) -->
+  <rect x="376" y="156" width="788" height="398" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.4" />
+  <text x="394" y="177" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">02 // DOCKER APP CONTAINER (bot-app · PYTHON 3.11 + FASTAPI)</text>
+
+  <!-- Multi-Agent Supervisor -->
+  <rect x="396" y="190" width="748" height="62" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2" />
+  <text x="414" y="212" font-size="13" font-weight="700" fill="#111315">Multi-Agent Supervisor</text>
+  <text x="414" y="230" font-size="11" fill="#334155">Intent Deconstruction · Parallel Tool Dispatch (asyncio.gather) · Citation Grounding &amp; Honest Advisory</text>
+  <rect x="920" y="199" width="208" height="44" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1" />
+  <text x="1024" y="217" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">Normal (Fast Pass)</text>
+  <text x="1024" y="233" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">Deep Thinking (2× Eval Retry)</text>
+
+  <!-- Arrows from Supervisor to Specialists -->
+  <line x1="576" y1="252" x2="576" y2="276" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)" />
+  <line x1="956" y1="252" x2="956" y2="276" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)" />
+
+  <!-- Specialist Sub-Engines Group -->
+  <rect x="396" y="282" width="364" height="142" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="412" y="302" font-size="12.5" font-weight="700" fill="#111315">Drawing Specialist (Dual-Track)</text>
+  <text x="412" y="320" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Track A (Opt 5): Verbatim 3-Tier Cascade</text>
+  <text x="412" y="335" font-size="10.5" fill="#475569">  1. B-Tree Exact (&lt;2ms) → 2. Trigram (&lt;15ms)</text>
+  <text x="412" y="350" font-size="10.5" fill="#475569">  3. BGE-M3 HNSW + Sparse GIN + RRF (k=60)</text>
+  <text x="412" y="370" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Track B (Opt 6): LLM Acronym Expansion</text>
+  <text x="412" y="385" font-size="10.5" fill="#475569">  e.g., "RC" → "Reinforced Concrete" + Cascade</text>
+  <text x="412" y="407" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#111315">→ LLM Arbitration Judge (Top-1 Consensus)</text>
+
+  <rect x="780" y="282" width="364" height="142" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="796" y="302" font-size="12.5" font-weight="700" fill="#111315">Spec &amp; Contract Specialists</text>
+  <text x="796" y="320" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">3-Tier Cascade + Parent-Child Context</text>
+  <text x="796" y="335" font-size="10.5" fill="#475569">  1. Exact Verbatim Phrase Match (&lt;10ms)</text>
+  <text x="796" y="350" font-size="10.5" fill="#475569">  2. Multi-Keyword Co-occurrence (&lt;25ms)</text>
+  <text x="796" y="365" font-size="10.5" fill="#475569">  3. BGE-M3 Dense + Sparse RRF Fusion</text>
+  <text x="796" y="387" font-size="10.5" fill="#475569">  Parent-Child Clause Resolution (200→2,500 tok)</text>
+  <text x="796" y="407" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#111315">→ In-Context PDF.js Page Pinning (#page=X)</text>
+
+  <!-- Bottom row inside bot-app: Local BGE-M3 & Streaming PDF.js Proxy -->
+  <rect x="396" y="448" width="364" height="86" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="412" y="470" font-size="12" font-weight="700" fill="#111315">Local BGE-M3 Embedding Engine</text>
+  <text x="412" y="488" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">1024-dim Dense Vector Model (On-Host)</text>
+  <text x="412" y="505" font-size="10.5" fill="#475569">Thread-Safe Singleton (_INIT_LOCK &amp; _INFERENCE_LOCK)</text>
+  <text x="412" y="520" font-size="10.5" fill="#475569">Prevents OpenMP contention under parallel dispatch</text>
+
+  <rect x="780" y="448" width="364" height="86" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="796" y="470" font-size="12" font-weight="700" fill="#111315">Async Streaming PDF.js Proxy</text>
+  <text x="796" y="488" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">/api/pdf/* · HTTP Range Streaming</text>
+  <text x="796" y="505" font-size="10.5" fill="#475569">HTML5 Canvas viewer bypasses browser download blocks</text>
+  <text x="796" y="520" font-size="10.5" fill="#475569">4-Quadrant viewport projection for rotated CAD sheets</text>
+
+  <!-- Arrows inside bot-app to BGE-M3 & PDF Proxy -->
+  <line x1="576" y1="424" x2="576" y2="444" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)" />
+  <line x1="956" y1="424" x2="956" y2="444" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)" />
+
+  <!-- ZONE 3: LEFT COLUMN (CLOUD MANAGED SERVICES) -->
+  <rect x="36" y="156" width="312" height="568" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="54" y="177" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">03 // CLOUD MANAGED SERVICES</text>
+
+  <!-- NeonDB Box -->
+  <rect x="54" y="196" width="276" height="316" rx="5" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.2" />
+  <text x="70" y="218" font-size="12.5" font-weight="700" fill="#111315">Neon Cloud PostgreSQL</text>
+  <text x="70" y="234" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">SSL Encrypted · pgvector 0.8.1 + pg_trgm</text>
+
+  <line x1="70" y1="246" x2="314" y2="246" stroke="#E2E8F0" stroke-width="1" />
+
+  <text x="70" y="266" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#111315">drawings_emb_bge_m3</text>
+  <text x="70" y="282" font-size="10.5" fill="#475569">• 1024-dim BGE-M3 HNSW index (1.10ms)</text>
+  <text x="70" y="297" font-size="10.5" fill="#475569">• B-Tree exact + GIN trigram + GIN arrays</text>
+
+  <text x="70" y="324" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#111315">engineering_drawings</text>
+  <text x="70" y="340" font-size="10.5" fill="#475569">• 34-col relational metadata + JSONB</text>
+  <text x="70" y="355" font-size="10.5" fill="#475569">• Components, materials, gridlines arrays</text>
+
+  <text x="70" y="382" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#111315">prod_document_chunks</text>
+  <text x="70" y="398" font-size="10.5" fill="#475569">• TOC-aware Parent-Child hierarchy</text>
+  <text x="70" y="413" font-size="10.5" fill="#475569">• 200–350 tok child → 1,200–2,500 parent</text>
+  <text x="70" y="428" font-size="10.5" fill="#475569">• Page-calibrated specs &amp; subcontracts</text>
+
+  <rect x="70" y="446" width="244" height="48" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <text x="192" y="466" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#1E3A8A">4 Active PostgreSQL Indexes</text>
+  <text x="192" y="482" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">B-Tree · GIN · pg_trgm · HNSW</text>
+
+  <!-- Cloud LLM API Box -->
+  <rect x="54" y="534" width="276" height="170" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="70" y="558" font-size="12.5" font-weight="700" fill="#111315">Cloud LLM Gateway (LiteLLM)</text>
+  <text x="70" y="576" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Provider-Agnostic Model Routing</text>
+  <text x="70" y="600" font-size="10.5" fill="#475569">• Supervisor planning &amp; 2× eval retries</text>
+  <text x="70" y="618" font-size="10.5" fill="#475569">• Drawing Option 6 acronym expansion</text>
+  <text x="70" y="636" font-size="10.5" fill="#475569">• Top-1 arbitration judge</text>
+  <text x="70" y="654" font-size="10.5" fill="#475569">• Grounded citation &amp; advisory synthesis</text>
+  <text x="70" y="678" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">Offline Ingestion: Direct Vision + LlamaParse</text>
+
+  <!-- Arrows connecting bot-app to NeonDB & Cloud LLM -->
+  <line x1="396" y1="350" x2="336" y2="350" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" marker-start="url(#arrow-accent)" />
+  <line x1="396" y1="224" x2="336" y2="574" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+
+  <!-- ZONE 4: BOTTOM RIGHT (PRIVATE MINIO OBJECT STORAGE) -->
+  <rect x="376" y="578" width="788" height="146" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="394" y="599" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">04 // PRIVATE OBJECT STORAGE (minio CONTAINER · INTERNAL DOCKER NETWORK ONLY)</text>
+
+  <rect x="396" y="614" width="748" height="92" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" />
+  <text x="414" y="636" font-size="12.5" font-weight="700" fill="#111315">MinIO S3 Engine (:9000 Internal — Zero Public S3 Exposure)</text>
+  <text x="414" y="654" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">On-demand pypdfium2 thumbnail cache + master binary PDFs streamed exclusively via FastAPI Range proxy</text>
+
+  <rect x="414" y="666" width="224" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="526" y="684" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">bucket: engineering-drawings</text>
+
+  <rect x="654" y="666" width="224" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="766" y="684" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">bucket: specifications</text>
+
+  <rect x="894" y="666" width="230" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1009" y="684" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">bucket: contracts</text>
+
+  <!-- Arrow from MinIO up to Async Streaming PDF.js Proxy -->
+  <line x1="962" y1="614" x2="962" y2="538" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <text x="974" y="568" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">Internal S3 Stream</text>
+</svg>

@@ -1,0 +1,334 @@
+---
+const demoId = `tb-demo-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="my-8 rounded border border-border bg-surface p-5 sm:p-6" data-tb-demo={demoId}>
+  <div class="mb-5 border-b border-border pb-4">
+    <span class="tabular-mono text-mono uppercase text-ink-muted">
+      Interactive Simulator
+    </span>
+    <div class="text-small font-semibold text-ink">
+      Triple-Barrier Event Labeling (How PySpark Labels Training Data)
+    </div>
+    <p class="mt-1.5 mb-0 w-full text-[12.5px] text-ink-muted leading-relaxed">
+      In this project, PySpark generates training labels for each stock using Triple-Barrier Labeling instead of noisy next-day returns. Every 20-day price window is labeled by whichever barrier is touched first: hitting the upper Take-Profit barrier logs a <strong class="text-ink">Profit-Take (+1 Buy)</strong>, while hitting either the lower Stop-Loss barrier or failing to reach profit before the Holding Period expires is treated as a <strong class="text-ink">Stop / Non-Buy</strong>.
+    </p>
+  </div>
+
+  <!-- 1. Controls Block (TP, SL, HP) -->
+  <div class="mb-5">
+    <div class="mb-3 tabular-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      1. Adjust Barriers (Toggle TP, SL &amp; Holding Period)
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <label class="block rounded border border-border bg-canvas p-3">
+        <div class="mb-1.5 flex items-center justify-between tabular-mono text-[11px]">
+          <span class="text-emerald-700 font-semibold">Take-Profit (TP)</span>
+          <span class="text-ink font-semibold" data-tp-val>+5.5%</span>
+        </div>
+        <input
+          type="range"
+          min="2"
+          max="10"
+          step="0.5"
+          value="5.5"
+          data-tp-slider
+          class="w-full accent-emerald-600 cursor-pointer"
+        />
+      </label>
+
+      <label class="block rounded border border-border bg-canvas p-3">
+        <div class="mb-1.5 flex items-center justify-between tabular-mono text-[11px]">
+          <span class="text-rose-700 font-semibold">Stop-Loss (SL)</span>
+          <span class="text-ink font-semibold" data-sl-val>-5.0%</span>
+        </div>
+        <input
+          type="range"
+          min="2"
+          max="9"
+          step="0.5"
+          value="5"
+          data-sl-slider
+          class="w-full accent-rose-600 cursor-pointer"
+        />
+      </label>
+
+      <label class="block rounded border border-border bg-canvas p-3">
+        <div class="mb-1.5 flex items-center justify-between tabular-mono text-[11px]">
+          <span class="text-accent font-semibold">Holding Period (HP)</span>
+          <span class="text-ink font-semibold" data-hz-val>10 days</span>
+        </div>
+        <input
+          type="range"
+          min="3"
+          max="20"
+          step="1"
+          value="10"
+          data-hz-slider
+          class="w-full accent-blue-600 cursor-pointer"
+        />
+      </label>
+    </div>
+  </div>
+
+  <!-- 2. Prominent Automated Result Banner -->
+  <div
+    data-tb-banner
+    class="mb-5 rounded-lg border-2 border-emerald-600/50 bg-emerald-50/80 p-4 transition-colors"
+  >
+    <div class="tabular-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-700" data-tb-banner-kicker>
+      2. Automated Result (Updates Live)
+    </div>
+    <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+      <div class="tabular-mono text-h3 font-bold text-emerald-800" data-tb-headline>
+        PROFIT +5.8% on Day 8
+      </div>
+      <div class="text-small font-medium text-emerald-800" data-tb-reason>
+        Upper Take-Profit barrier hit first · Labeled +1 (Buy)
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive SVG Chart (Single Volatile Price Path) -->
+  <div class="rounded border border-border bg-canvas p-3 sm:p-4 select-none">
+    <svg
+      viewBox="0 0 680 226"
+      class="w-full h-auto select-none"
+      role="img"
+      aria-label="Interactive Triple-Barrier Price Chart"
+      data-tb-svg
+    >
+      <!-- Active horizon background -->
+      <rect data-svg-horizon-bg x="48" y="18" width="304" height="178" fill="rgba(29, 78, 216, 0.05)" />
+
+      <!-- Baseline $100.0 (computed at yForPrice(100) = 113.1) -->
+      <line data-svg-base-line x1="48" y1="113.1" x2="656" y2="113.1" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" />
+      <text data-svg-base-label x="10" y="117" fill="#64748B" font-family="monospace" font-size="10">$100</text>
+
+      <!-- Upper Take-Profit Barrier -->
+      <line data-svg-tp-line x1="48" y1="60" x2="352" y2="60" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" />
+      <text data-svg-tp-label x="52" y="53" fill="#059669" font-family="monospace" font-size="10" font-weight="600">
+        UPPER (+5.5% · PROFIT-TAKE)
+      </text>
+
+      <!-- Lower Stop-Loss Barrier -->
+      <line data-svg-sl-line x1="48" y1="150" x2="352" y2="150" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 4" />
+      <text data-svg-sl-label x="52" y="165" fill="#E11D48" font-family="monospace" font-size="10" font-weight="600">
+        LOWER (-5.0% · STOP-LOSS)
+      </text>
+
+      <!-- Vertical Time Horizon Barrier -->
+      <line data-svg-hz-line x1="352" y1="18" x2="352" y2="196" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 4" />
+      <text data-svg-hz-label x="358" y="30" fill="#1D4ED8" font-family="monospace" font-size="10" font-weight="600">
+        DAY 10 HORIZON
+      </text>
+
+      <!-- Price Polyline -->
+      <polyline
+        data-svg-price-line
+        fill="none"
+        stroke="#111315"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        points=""
+      />
+
+      <!-- Entry Dot (Day 0 at $100.0) -->
+      <circle data-svg-entry-dot cx="48" cy="113.1" r="4.5" fill="#111315" />
+
+      <!-- First-Touch Trigger Marker -->
+      <circle data-svg-hit-dot cx="291.2" cy="77.9" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2" />
+
+      <!-- X-axis ticks -->
+      <text x="44" y="216" fill="#64748B" font-family="monospace" font-size="10">Day 0</text>
+      <text x="336" y="216" fill="#64748B" font-family="monospace" font-size="10">Day 10</text>
+      <text x="626" y="216" fill="#64748B" font-family="monospace" font-size="10">Day 20</text>
+    </svg>
+  </div>
+</section>
+
+<script define:vars={{ demoId }}>
+  (() => {
+    const root = document.querySelector(`[data-tb-demo="${demoId}"]`);
+    if (!root) return;
+
+    // Single volatile 21-day price path (Day 0 = $100.0 through Day 20)
+    const prices = [
+      100.0, 101.4, 102.8, 98.2, 95.6, 96.8, 99.4, 102.5, 105.8, 104.2,
+      101.9, 98.5, 94.2, 97.1, 101.5, 106.4, 109.2, 107.8, 105.0, 108.6, 110.4,
+    ];
+
+    const tpSlider = root.querySelector('[data-tp-slider]');
+    const slSlider = root.querySelector('[data-sl-slider]');
+    const hzSlider = root.querySelector('[data-hz-slider]');
+    const tpVal = root.querySelector('[data-tp-val]');
+    const slVal = root.querySelector('[data-sl-val]');
+    const hzVal = root.querySelector('[data-hz-val]');
+
+    const banner = root.querySelector('[data-tb-banner]');
+    const bannerKicker = root.querySelector('[data-tb-banner-kicker]');
+    const headlineEl = root.querySelector('[data-tb-headline]');
+    const reasonEl = root.querySelector('[data-tb-reason]');
+
+    const horizonBg = root.querySelector('[data-svg-horizon-bg]');
+    const baseLine = root.querySelector('[data-svg-base-line]');
+    const baseLabel = root.querySelector('[data-svg-base-label]');
+    const entryDot = root.querySelector('[data-svg-entry-dot]');
+    const tpLine = root.querySelector('[data-svg-tp-line]');
+    const tpLabel = root.querySelector('[data-svg-tp-label]');
+    const slLine = root.querySelector('[data-svg-sl-line]');
+    const slLabel = root.querySelector('[data-svg-sl-label]');
+    const hzLine = root.querySelector('[data-svg-hz-line]');
+    const hzLabel = root.querySelector('[data-svg-hz-label]');
+    const priceLine = root.querySelector('[data-svg-price-line]');
+    const hitDot = root.querySelector('[data-svg-hit-dot]');
+
+    // Chart bounds: Day 0..20 -> x: 48..656; Price 87..115 -> y: 192..22
+    const minX = 48;
+    const maxX = 656;
+    const minPrice = 87;
+    const maxPrice = 115;
+    const topY = 22;
+    const bottomY = 192;
+
+    const xForDay = (d) => minX + (d / 20) * (maxX - minX);
+    const yForPrice = (p) => {
+      const clamped = Math.max(minPrice, Math.min(maxPrice, p));
+      return bottomY - ((clamped - minPrice) / (maxPrice - minPrice)) * (bottomY - topY);
+    };
+
+    const render = () => {
+      const tpPct = Number(tpSlider?.value || 5.5);
+      const slPct = Number(slSlider?.value || 5.0);
+      const hzDays = Number(hzSlider?.value || 10);
+
+      if (tpVal) tpVal.textContent = `+${tpPct.toFixed(1)}%`;
+      if (slVal) slVal.textContent = `-${slPct.toFixed(1)}%`;
+      if (hzVal) hzVal.textContent = `${hzDays} days`;
+
+      const entry = prices[0];
+      const baseY = yForPrice(entry);
+      const upperPrice = entry * (1 + tpPct / 100);
+      const lowerPrice = entry * (1 - slPct / 100);
+
+      const upperY = yForPrice(upperPrice);
+      const lowerY = yForPrice(lowerPrice);
+      const hzX = xForDay(hzDays);
+
+      // Align baseline & entry dot
+      baseLine?.setAttribute('y1', String(baseY));
+      baseLine?.setAttribute('y2', String(baseY));
+      baseLabel?.setAttribute('y', String(baseY + 4));
+      entryDot?.setAttribute('cy', String(baseY));
+
+      // Update barrier lines
+      horizonBg?.setAttribute('width', String(Math.max(0, hzX - minX)));
+      tpLine?.setAttribute('y1', String(upperY));
+      tpLine?.setAttribute('y2', String(upperY));
+      tpLine?.setAttribute('x2', String(hzX));
+      tpLabel?.setAttribute('y', String(Math.max(14, upperY - 6)));
+      if (tpLabel) tpLabel.textContent = `UPPER (+${tpPct.toFixed(1)}% · PROFIT-TAKE)`;
+
+      slLine?.setAttribute('y1', String(lowerY));
+      slLine?.setAttribute('y2', String(lowerY));
+      slLine?.setAttribute('x2', String(hzX));
+      slLabel?.setAttribute('y', String(Math.min(194, lowerY + 13)));
+      if (slLabel) slLabel.textContent = `LOWER (-${slPct.toFixed(1)}% · STOP-LOSS)`;
+
+      hzLine?.setAttribute('x1', String(hzX));
+      hzLine?.setAttribute('x2', String(hzX));
+      hzLabel?.setAttribute('x', String(Math.min(570, hzX + 6)));
+      if (hzLabel) hzLabel.textContent = `DAY ${hzDays} HORIZON`;
+
+      // Plot price polyline
+      const pts = prices
+        .map((p, day) => `${xForDay(day).toFixed(1)},${yForPrice(p).toFixed(1)}`)
+        .join(' ');
+      priceLine?.setAttribute('points', pts);
+
+      // Evaluate first-touch triple barrier within [1..hzDays]
+      let outcome = 'horizon';
+      let hitDay = hzDays;
+      let hitPrice = prices[hzDays];
+
+      for (let d = 1; d <= hzDays; d++) {
+        const p = prices[d];
+        if (p >= upperPrice) {
+          outcome = 'profit';
+          hitDay = d;
+          hitPrice = p;
+          break;
+        }
+        if (p <= lowerPrice) {
+          outcome = 'stoploss';
+          hitDay = d;
+          hitPrice = p;
+          break;
+        }
+      }
+
+      const retPct = ((hitPrice - entry) / entry) * 100;
+      const retStr = `${retPct >= 0 ? '+' : ''}${retPct.toFixed(1)}%`;
+
+      hitDot?.setAttribute('cx', String(xForDay(hitDay)));
+      hitDot?.setAttribute('cy', String(yForPrice(hitPrice)));
+
+      if (outcome === 'profit') {
+        hitDot?.setAttribute('fill', '#059669');
+        if (banner) {
+          banner.className = 'mb-5 rounded-lg border-2 border-emerald-600/50 bg-emerald-50/80 p-4 transition-colors';
+        }
+        if (bannerKicker) {
+          bannerKicker.className = 'tabular-mono text-[10.5px] font-semibold uppercase tracking-wider text-emerald-700';
+        }
+        if (headlineEl) {
+          headlineEl.textContent = `PROFIT ${retStr} on Day ${hitDay}`;
+          headlineEl.className = 'tabular-mono text-h3 font-bold text-emerald-800';
+        }
+        if (reasonEl) {
+          reasonEl.textContent = 'Upper Take-Profit barrier hit first · Labeled +1 (Buy)';
+          reasonEl.className = 'text-small font-medium text-emerald-800';
+        }
+      } else if (outcome === 'stoploss') {
+        hitDot?.setAttribute('fill', '#E11D48');
+        if (banner) {
+          banner.className = 'mb-5 rounded-lg border-2 border-rose-600/50 bg-rose-50/80 p-4 transition-colors';
+        }
+        if (bannerKicker) {
+          bannerKicker.className = 'tabular-mono text-[10.5px] font-semibold uppercase tracking-wider text-rose-700';
+        }
+        if (headlineEl) {
+          headlineEl.textContent = `STOP LOSS ${retStr} on Day ${hitDay}`;
+          headlineEl.className = 'tabular-mono text-h3 font-bold text-rose-800';
+        }
+        if (reasonEl) {
+          reasonEl.textContent = 'Lower Stop-Loss barrier hit first · Labeled -1 (Stop-Loss)';
+          reasonEl.className = 'text-small font-medium text-rose-800';
+        }
+      } else {
+        hitDot?.setAttribute('fill', '#E11D48');
+        if (banner) {
+          banner.className = 'mb-5 rounded-lg border-2 border-rose-600/50 bg-rose-50/80 p-4 transition-colors';
+        }
+        if (bannerKicker) {
+          bannerKicker.className = 'tabular-mono text-[10.5px] font-semibold uppercase tracking-wider text-rose-700';
+        }
+        if (headlineEl) {
+          headlineEl.textContent = `TIME STOP (${retStr}) on Day ${hitDay}`;
+          headlineEl.className = 'tabular-mono text-h3 font-bold text-rose-800';
+        }
+        if (reasonEl) {
+          reasonEl.textContent = 'Holding period expired before Take-Profit · Labeled Non-Buy (Time Stop)';
+          reasonEl.className = 'text-small font-medium text-rose-800';
+        }
+      }
+    };
+
+    tpSlider?.addEventListener('input', render);
+    slSlider?.addEventListener('input', render);
+    hzSlider?.addEventListener('input', render);
+
+    render();
+  })();
+</script>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="360" x2="1200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="600" y1="0" x2="600" y2="460" />
+    <line x1="900" y1="0" x2="900" y2="460" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">OUTBOUND GATEKEEPER // ANTI-BAN RATE PACING &amp; DUAL-PATH TRIAGE</text>
+
+  <!-- Step 1: Decoupled Boundary + Triage -->
+  <rect x="36" y="56" width="330" height="368" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">1 // DETERMINISTIC INTAKE TRIAGE</text>
+
+  <rect x="52" y="96" width="298" height="66" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="68" y="118" font-size="12" font-weight="700" fill="#111315">CalorieEngine Writes DB Only</text>
+  <text x="68" y="136" font-size="10.5" fill="#475569">Never calls WhatsApp APIs directly;</text>
+  <text x="68" y="151" font-size="10.5" fill="#475569">routes via Python backend triage enum.</text>
+
+  <rect x="52" y="178" width="298" height="106" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="68" y="200" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1E3A8A">WINDOW_1 (Immediate Reply)</text>
+  <text x="68" y="220" font-size="10.5" fill="#334155">Triggered by direct user questions or</text>
+  <text x="68" y="236" font-size="10.5" fill="#334155">"Remember that..." memory updates.</text>
+  <text x="68" y="262" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">Dispatched with 5–30s random jitter</text>
+
+  <rect x="52" y="300" width="298" height="106" rx="5" fill="#F8FAFC" stroke="#111315" />
+  <text x="68" y="322" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111315">SCHEDULED_CHECKPOINT</text>
+  <text x="68" y="342" font-size="10.5" fill="#475569">Routine meal photos &amp; bare weights</text>
+  <text x="68" y="358" font-size="10.5" fill="#475569">queued silently until next checkpoint:</text>
+  <text x="68" y="384" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">09:30, 13:30, 20:00, 23:00 SGT (+2–30m)</text>
+
+  <line x1="366" y1="240" x2="408" y2="240" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 2: Outbound Queue Safeguards -->
+  <rect x="414" y="56" width="416" height="368" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.4" />
+  <text x="430" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">2 // QUEUE COALESCING &amp; ANTI-BOT SAFEGUARDS</text>
+
+  <rect x="430" y="96" width="384" height="72" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="446" y="118" font-size="12" font-weight="700" fill="#111315">5-Minute Timeline Coalescing</text>
+  <text x="446" y="136" font-size="10.5" fill="#475569">Merges near-simultaneous confirmations into one message;</text>
+  <text x="446" y="152" font-size="10.5" fill="#475569">new checkpoints supersede stale PENDING snapshots.</text>
+
+  <rect x="430" y="182" width="384" height="72" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="446" y="204" font-size="12" font-weight="700" fill="#111315">Dispatch-Time SQL Chaser Guard</text>
+  <text x="446" y="222" font-size="10.5" fill="#475569">Before sending any reminder, re-queries meals table;</text>
+  <text x="446" y="238" font-size="10.5" fill="#475569">if user already logged, marks chaser SUPPRESSED.</text>
+
+  <rect x="430" y="268" width="384" height="66" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="446" y="290" font-size="12" font-weight="700" fill="#1E3A8A">Proportional Typing Presence</text>
+  <text x="446" y="308" font-size="10.5" fill="#334155">Emits WhatsApp "composing..." state scaled to message length</text>
+  <text x="446" y="323" font-size="10.5" fill="#334155">before sending, avoiding instant zero-latency bot bursts.</text>
+
+  <rect x="430" y="346" width="384" height="60" rx="5" fill="#FFFBEB" stroke="#D97706" />
+  <text x="446" y="368" font-size="12" font-weight="700" fill="#92400E">Quiet Hours Enforcement (01:00–07:00 SGT)</text>
+  <text x="446" y="386" font-size="10.5" fill="#78350F">Automated nudges &amp; recaps held until morning window.</text>
+
+  <line x1="830" y1="240" x2="872" y2="240" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 3: APScheduler + Evolution API -->
+  <rect x="878" y="56" width="286" height="368" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="894" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">3 // PACED DELIVERY</text>
+
+  <rect x="894" y="96" width="254" height="128" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="910" y="120" font-size="12" font-weight="700" fill="#111315">APScheduler Worker</text>
+  <text x="910" y="140" font-size="10.5" fill="#475569">Scans outbound_dispatch_queue</text>
+  <text x="910" y="156" font-size="10.5" fill="#475569">every 15s for due items.</text>
+  <text x="910" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">3-Tier Jitter Windows:</text>
+  <text x="910" y="198" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">5–30s · 2–30m · 10–60m</text>
+
+  <line x1="1021" y1="224" x2="1021" y2="262" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <rect x="894" y="268" width="254" height="138" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="1021" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Evolution API</text>
+  <text x="1021" y="330" text-anchor="middle" font-size="11" fill="#334155">Human-Paced WhatsApp Reply</text>
+  <text x="1021" y="356" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">MessageGatewayPort</text>
+  <text x="1021" y="378" text-anchor="middle" font-size="10" fill="#64748B">Signed [🤖 Agent Coach]</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="IBM Plex Sans, Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" fill="#F4F3EF" />
+  <g stroke="#E2E0DA" stroke-width="0.6" opacity="0.55">
+    <line x1="0" y1="90" x2="1200" y2="90" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="360" x2="1200" y2="360" />
+    <line x1="300" y1="0" x2="300" y2="460" />
+    <line x1="600" y1="0" x2="600" y2="460" />
+    <line x1="900" y1="0" x2="900" y2="460" />
+  </g>
+
+  <text x="36" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">STANDING MEMORY // NATURAL-LANGUAGE DB RECONCILIATION &amp; APPEND-ONLY VERSIONING</text>
+
+  <!-- Left: 3 Acquisition Pathways -->
+  <rect x="36" y="56" width="320" height="368" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="52" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">1 // THREE ACQUISITION PATHWAYS</text>
+
+  <rect x="52" y="96" width="288" height="84" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="66" y="118" font-size="12" font-weight="700" fill="#111315">COACH_ADMIN (Dashboard UI)</text>
+  <text x="66" y="136" font-size="10.5" fill="#475569">Coach creates/edits rule directly via</text>
+  <text x="66" y="152" font-size="10.5" fill="#475569">/api/v1/groups/{id}/memories</text>
+  <text x="66" y="169" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">status = ACTIVE immediately</text>
+
+  <rect x="52" y="196" width="288" height="92" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="66" y="218" font-size="12" font-weight="700" fill="#1E3A8A">IN_CHAT_EXPLICIT (WhatsApp)</text>
+  <text x="66" y="236" font-size="10.5" fill="#334155">"Remember that my morning eggs</text>
+  <text x="66" y="252" font-size="10.5" fill="#334155">are always steamed egg whites..."</text>
+  <text x="66" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">status = ACTIVE + instant WhatsApp receipt</text>
+
+  <rect x="52" y="304" width="288" height="102" rx="5" fill="#FFFBEB" stroke="#D97706" />
+  <text x="66" y="326" font-size="12" font-weight="700" fill="#92400E">AUTO_DISTILLED (AI Pattern)</text>
+  <text x="66" y="344" font-size="10.5" fill="#78350F">Detected across 36h meal history</text>
+  <text x="66" y="360" font-size="10.5" fill="#78350F">Quarantined in PENDING_APPROVAL</text>
+  <text x="66" y="380" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#B45309">Never injected until Coach approves</text>
+  <text x="66" y="394" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#B45309">or suppressed as DISMISSED</text>
+
+  <!-- Arrows to Center -->
+  <line x1="356" y1="240" x2="404" y2="240" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Center: Mem0/LangMem Reconciliation & Append-Only Versioning -->
+  <rect x="410" y="56" width="400" height="368" rx="6" fill="#FFFFFF" stroke="#111315" stroke-width="1.4" />
+  <text x="426" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1D4ED8">2 // RECONCILIATION &amp; VERSION CONTROL</text>
+
+  <rect x="426" y="96" width="368" height="78" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="442" y="118" font-size="12" font-weight="700" fill="#111315">AttributionAgent Reconciliation</text>
+  <text x="442" y="136" font-size="10.5" fill="#475569">Loads existing ACTIVE keys first; emits</text>
+  <text x="442" y="152" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">ADD | UPDATE | DELETE | NOOP</text>
+
+  <line x1="610" y1="174" x2="610" y2="196" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)" />
+
+  <rect x="426" y="200" width="368" height="78" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="442" y="222" font-size="12" font-weight="700" fill="#111315">Deterministic Dedup Guard (0.72)</text>
+  <text x="442" y="240" font-size="10.5" fill="#475569">Lexical + Token-Jaccard similarity resolves</text>
+  <text x="442" y="256" font-size="10.5" fill="#475569">near-duplicate slugs onto existing key</text>
+
+  <line x1="610" y1="278" x2="610" y2="300" stroke="#1D4ED8" stroke-width="1.3" marker-end="url(#arrow-accent)" />
+
+  <rect x="426" y="304" width="368" height="102" rx="5" fill="#EFF6FF" stroke="#1D4ED8" />
+  <text x="442" y="326" font-size="12" font-weight="700" fill="#1E3A8A">Append-Only Table Versioning</text>
+  <text x="442" y="346" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111315">v1 (is_latest = false) → v2 (is_latest = true)</text>
+  <text x="442" y="366" font-size="10.5" fill="#334155">Enforced by partial unique index</text>
+  <text x="442" y="382" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1D4ED8">uq_entity_memory_latest · full history kept</text>
+
+  <!-- Arrow to Right -->
+  <line x1="810" y1="240" x2="858" y2="240" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+  <!-- Right: Prompt Injection & Auditability -->
+  <rect x="864" y="56" width="300" height="368" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.2" />
+  <text x="880" y="78" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#64748B">3 // INJECTION &amp; AUDIT TRAIL</text>
+
+  <rect x="880" y="96" width="268" height="192" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="896" y="118" font-size="12" font-weight="700" fill="#111315">4-Stage LLM Prompt Injection</text>
+  <text x="896" y="142" font-size="10.5" fill="#475569">Only ACTIVE + is_latest=True rules</text>
+  <text x="896" y="158" font-size="10.5" fill="#475569">are injected into:</text>
+  <text x="896" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">1. IMAGE_INTERPRETATION</text>
+  <text x="896" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">2. BATCH_ATTRIBUTION</text>
+  <text x="896" y="222" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">3. FOOD_INTERPRETATION</text>
+  <text x="896" y="242" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1D4ED8">4. NUTRITION_ESTIMATION</text>
+  <text x="896" y="268" font-size="10" fill="#64748B">Per-user override ready via user_id</text>
+
+  <rect x="880" y="304" width="268" height="102" rx="5" fill="#F8FAFC" stroke="#111315" />
+  <text x="896" y="328" font-size="12" font-weight="700" fill="#111315">Full Coach Auditability</text>
+  <text x="896" y="348" font-size="10.5" fill="#475569">Every injected rule block is persisted</text>
+  <text x="896" y="364" font-size="10.5" fill="#475569">inside LLMTrace.prompt_text alongside</text>
+  <text x="896" y="380" font-size="10.5" fill="#475569">versioned meals (v1 → v2)</text>
+</svg>
